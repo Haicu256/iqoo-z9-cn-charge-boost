@@ -1,0 +1,8 @@
+dist/
+*.zip
+*.apk
+*.jks
+*.tar.gz
+orig/
+*_zh_lines.txt
+*.log
