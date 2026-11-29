@@ -3,6 +3,7 @@ name=Tăng tốc sạc iQOO Z9 CN (V2361A)
 version=v3578-z9cn-vi1
 versionCode=35781
 author=V2361A VN Edition (Tinh chỉnh & Việt hóa cho iQOO Z9 CN)
+updateJson=https://raw.githubusercontent.com/Haicu256/iqoo-z9-cn-charge-boost/main/update.json
 description=Bản tinh chỉnh, sửa lỗi và Việt hóa riêng cho iQOO Z9 CN (V2361A / SM7550, pin 6000mAh 1S, FlashCharge 80W / công suất đỉnh thực tế 65–75W): 3 chế độ (Mạnh / Dịu / Mặc định), tổng dòng sạc, giảm dòng theo nhiệt độ, hiển thị giao thức sạc thực tế, tạm dừng nhanh và trả quyền về hệ thống.
 
 [Sửa lỗi & tối ưu cho iQOO Z9 CN (V2361A)]
