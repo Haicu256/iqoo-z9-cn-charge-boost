@@ -6652,7 +6652,19 @@ case "$1" in
 	getjson)
 
 		load_profile >/dev/null 2>&1
-		emit_json
+		if [ -d "${CACHE_FILE%/*}" ] && [ -w "${CACHE_FILE%/*}" ]; then
+			_gj_tmp="${CACHE_FILE}.gj.$$"
+			emit_json > "$_gj_tmp" 2>/dev/null
+			if [ -s "$_gj_tmp" ]; then
+				cat "$_gj_tmp"
+				mv -f "$_gj_tmp" "$CACHE_FILE" 2>/dev/null || rm -f "$_gj_tmp" 2>/dev/null
+			else
+				rm -f "$_gj_tmp" 2>/dev/null
+				emit_json
+			fi
+		else
+			emit_json
+		fi
 		;;
 	setcal)
 		# 批量模式：setcal k1 v1 k2 v2 ... （一次进程写完所有键）
@@ -6663,7 +6675,14 @@ case "$1" in
 		else
 			# 剥掉首参 "setcal"，只把 k1 v1 k2 v2 ... 交给批量处理
 			shift
-			_cal_batch "$@"
+			_cal_batch "$@" || exit 1
+		fi
+		# Immediately sync status.json so WebUI cache polls never snap back to old values
+		if [ -d "${CACHE_FILE%/*}" ] && [ -w "${CACHE_FILE%/*}" ]; then
+			load_profile >/dev/null 2>&1
+			_cal_ct="${CACHE_FILE}.cal.$$"
+			emit_json > "$_cal_ct" 2>/dev/null
+			[ -s "$_cal_ct" ] && mv -f "$_cal_ct" "$CACHE_FILE" 2>/dev/null || rm -f "$_cal_ct" 2>/dev/null
 		fi
 		;;
 	setoc)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bảng điều khiển Tăng tốc sạc iQOO Z9 CN</title>
+<title>iQOO Z9 CN Charge Boost</title>
 <style>
 /* ============================================================
    iQOO Z9 Turbo 充电加速 · 控制台样式（v3512 全量重构版）
@@ -1662,6 +1662,164 @@ code{
   margin-top:6px;
   line-height:1.6;
 }
+
+/* ============================================================
+   Language Switcher Button & Modal Sheet
+   ============================================================ */
+.lang-row{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.lang-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--edge);
+  background:var(--card-2);
+  color:var(--t1);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .14s var(--ease);
+}
+.lang-btn:active{
+  transform:scale(.96);
+  background:var(--accent-soft);
+  border-color:var(--nav-accent);
+}
+.lang-btn .lang-ic{
+  width:14px;height:14px;
+  flex:none;
+  color:var(--nav-accent);
+  display:block;
+}
+.lang-btn .lang-chev{
+  width:12px;height:12px;
+  flex:none;
+  color:var(--t3);
+  display:block;
+}
+.lang-btn #langBtnTxt{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.lang-mask{
+  position:fixed;inset:0;z-index:320;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.46);
+  animation:askIn .18s ease;
+}
+.lang-sheet{
+  width:100%;
+  max-width:380px;
+  max-height:84vh;
+  display:flex;flex-direction:column;
+  background:var(--card-solid);
+  border:1px solid var(--edge);
+  border-radius:var(--r-lg);
+  padding:16px;
+  box-shadow:var(--shadow-2);
+  animation:askBox .24s var(--ease);
+}
+.lang-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding-bottom:10px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.lang-title{
+  font-size:16px;
+  font-weight:750;
+  color:var(--t1);
+  line-height:1.3;
+}
+.lang-close{
+  width:30px;height:30px;
+  border:none;border-radius:50%;
+  background:var(--card-2);
+  color:var(--t2);
+  font-size:18px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.lang-close:active{transform:scale(.92)}
+.lang-list{
+  display:flex;flex-direction:column;
+  gap:6px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.lang-item{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;
+  border-radius:var(--r-md);
+  border:1px solid var(--edge);
+  background:var(--card-2);
+  color:var(--t1);
+  font-family:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .12s var(--ease);
+}
+.lang-item:active{transform:scale(.985)}
+.lang-item.on{
+  background:var(--accent-soft);
+  border-color:var(--nav-accent);
+}
+.lang-item-l{
+  min-width:0;
+  display:flex;flex-direction:column;
+  gap:2px;
+}
+.lang-item-name{
+  font-size:14px;
+  font-weight:650;
+  color:var(--t1);
+  line-height:1.3;
+}
+.lang-item.on .lang-item-name{
+  color:var(--nav-accent);
+}
+.lang-item-sub{
+  font-size:11.5px;
+  color:var(--t2);
+  line-height:1.35;
+}
+.lang-item-r{
+  flex:none;
+  display:flex;align-items:center;gap:8px;
+}
+.lang-code{
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.3px;
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--card-3);
+  color:var(--t2);
+}
+.lang-item.on .lang-code{
+  background:var(--nav-accent);
+  color:#fff;
+}
+.lang-check{
+  width:18px;height:18px;
+  color:var(--nav-accent);
+  display:none;
+}
+.lang-item.on .lang-check{display:block}
 </style>
 </head>
 <body>
@@ -1675,11 +1833,24 @@ code{
 <div class="mi-head" id="miHead">
   <div class="mi-status" id="svcCard">
     <div style="flex:1;min-width:0">
-      <div class="mi-title" id="miTitle">Đang tải...</div>
-      <div class="mi-sub" id="miSub">Dịch vụ Tăng tốc sạc iQOO Z9 CN</div>
+      <div class="mi-title" id="miTitle" data-i18n="stLoading">...</div>
+      <div class="mi-sub" id="miSub" data-i18n="svcSub">...</div>
+      <div class="lang-row">
+        <button type="button" class="lang-btn" id="btnLang" aria-haspopup="dialog">
+          <svg class="lang-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M2.5 12h19"/>
+            <path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19z"/>
+          </svg>
+          <span id="langBtnTxt">Language</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
       <!-- 保留给 JS 引用（老代码仍在写这两个元素） -->
       <span class="dot2 ok" id="dotSvc" style="display:none"></span>
-      <span style="display:none"><b id="svcTxt">Đang tải</b></span>
+      <span style="display:none"><b id="svcTxt" data-i18n="stLoadingShort">...</b></span>
     </div>
     <!-- 状态圆环：底圈 + 进度圈 + 对勾/叉号
          【为什么用 SVG circle 的 stroke 画圆环】
@@ -1726,21 +1897,21 @@ code{
        ============================================================ -->
   <div class="mi-card devinfo">
     <div class="devinfo-head">
-      <span class="devinfo-badge">Bản V2361A</span>
+      <span class="devinfo-badge" data-i18n="devBadge">Bản V2361A</span>
       <span class="devinfo-title">iQOO Z9 CN</span>
     </div>
     <div class="devinfo-sub">V2361A · Snapdragon 7 Gen 3 · OriginOS 5</div>
     <div class="devinfo-grid">
       <div class="devinfo-cell">
-        <div class="devinfo-k">Công suất đỉnh</div>
+        <div class="devinfo-k" data-i18n="devPeakPower">Công suất đỉnh</div>
         <div class="devinfo-v">65~75<small>W</small></div>
       </div>
       <div class="devinfo-cell">
-        <div class="devinfo-k">Trần dòng</div>
+        <div class="devinfo-k" data-i18n="devCurrCap">Trần dòng</div>
         <div class="devinfo-v"><span id="dvCap">14100</span><small>mA</small></div>
       </div>
       <div class="devinfo-cell">
-        <div class="devinfo-k">Kênh tiêm</div>
+        <div class="devinfo-k" data-i18n="devChannel">Kênh tiêm</div>
         <div class="devinfo-v devinfo-v-txt" id="dvChan">—</div>
       </div>
     </div>
@@ -1750,43 +1921,43 @@ code{
   <div class="mi-hero">
     <div class="mi-hero-2col">
       <div class="col-l">
-        <div class="hl-k" id="pwLabel">Công suất pin</div>
+        <div class="hl-k" id="pwLabel" data-i18n="heroPowerLabel">Công suất pin</div>
         <div class="hl-v" id="vPower">—<small>W</small></div>
         <div class="hl-s" id="pSub">—</div>
       </div>
       <div class="col-r">
-        <div class="rk">Nhiệt độ pin</div>
+        <div class="rk" data-i18n="heroTempLabel">Nhiệt độ pin</div>
         <div class="rv" id="vTemp">—<small>°C</small></div>
         <!-- 参考截图里温度下方直接是小字，没有进度条。
              bTemp / barTemp 仍保留（JS 会引用），但视觉上不占位。 -->
         <div class="mi-bar off" id="barTemp" style="display:none"><i id="bTemp" style="width:0%"></i></div>
-        <div class="rs" id="tSub">Bo mạch — · Pin —</div>
+        <div class="rs" id="tSub">—</div>
       </div>
     </div>
   </div>
 
   <div class="mi-sec">
-    <span>Giám sát trực tiếp</span>
+    <span data-i18n="secMonitor">Giám sát trực tiếp</span>
     <span class="upd" id="updTxt">—</span>
   </div>
 
   <div class="mi-card">
     <div class="mi-grid">
       <div class="cell">
-        <div class="ck">Mức pin (SOC)</div>
+        <div class="ck" data-i18n="cellSoc">Mức pin (SOC)</div>
         <div class="cv" id="vSoc">—<small>%</small></div>
         <div class="mi-bar off" id="barSoc" style="width:100%"><i id="bSoc" style="width:0%"></i></div>
       </div>
       <div class="cell">
-        <div class="ck">Điện áp pin</div>
+        <div class="ck" data-i18n="cellVbat">Điện áp pin</div>
         <div class="cv" id="vVbat">—<small>V</small></div>
       </div>
       <div class="cell">
-        <div class="ck">Dòng sạc pin</div>
+        <div class="ck" data-i18n="cellIbat">Dòng sạc pin</div>
         <div class="cv" id="vIbat">—<small>A</small></div>
       </div>
       <div class="cell">
-        <div class="ck">Điện áp vào</div>
+        <div class="ck" data-i18n="cellChgV">Điện áp vào</div>
         <div class="cv" id="vChgV">—<small>V</small></div>
       </div>
     </div>
@@ -1807,18 +1978,18 @@ code{
        ============================================================ -->
   <div class="mi-card note">
     <div class="caprow" style="margin-bottom:7px">
-      <span class="caprow-k">Trần DT gốc của máy</span>
+      <span class="caprow-k" data-i18n="capDtLabel">Trần DT gốc của máy</span>
       <span class="caprow-v"><span id="capDt">14100</span> mA</span>
     </div>
     <div class="caprow" style="margin-bottom:7px">
-      <span class="caprow-k">Tổng dòng hiện tại</span>
-      <span class="caprow-v"><span id="capNow">14100</span> mA<span class="caprow-x" id="capMode">Hạn mức yêu cầu</span></span>
+      <span class="caprow-k" data-i18n="capNowLabel">Tổng dòng hiện tại</span>
+      <span class="caprow-v"><span id="capNow">14100</span> mA<span class="caprow-x" id="capMode" data-i18n="capModeReq">Hạn mức yêu cầu</span></span>
     </div>
     <div class="caprow" style="margin-bottom:9px">
-      <span class="caprow-k">Sau giảm nhiệt</span>
-      <span class="caprow-v"><span id="capW">14100</span> mA<span class="caprow-x">Lý thuyết phía pin ≈ <span id="capWin">63</span> W</span></span>
+      <span class="caprow-k" data-i18n="capAfterThermLabel">Sau giảm nhiệt</span>
+      <span class="caprow-v"><span id="capW">14100</span> mA<span class="caprow-x" id="capTheoryRow">Lý thuyết phía pin ≈ <span id="capWin">63</span> W</span></span>
     </div>
-    <div style="font-size:11px;color:var(--t3);line-height:1.6;padding-top:8px;border-top:1px solid var(--line)">
+    <div data-i18n-html="capNoteHtml" style="font-size:11px;color:var(--t3);line-height:1.6;padding-top:8px;border-top:1px solid var(--line)">
       Dòng tiêm = <b>Tổng dòng × Hệ số giảm nhiệt</b> (97/91/81/72/63%).<br>
       <b>Công suất lý thuyết không bằng công suất thực.</b> Trên iQOO Z9 CN với sạc zin 80W, công suất đỉnh thực tế đạt khoảng <b>65–75W</b>;
        củ sạc PPS/9V thường đạt khoảng <b>25–35W</b> tùy giao thức và dây sạc.
@@ -1831,48 +2002,48 @@ code{
   <div id="mTemp" style="display:none"></div>
 
   <!-- ---------- 加速开关（临时解除 / 恢复）---------- -->
-  <div class="mi-sec">Tạm dừng nhanh</div>
+  <div class="mi-sec" data-i18n="secPause">Tạm dừng nhanh</div>
 
   <div class="mi-card">
-    <div style="font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:12px">
+    <div data-i18n-html="pauseDescHtml" style="font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:12px">
       Gỡ toàn bộ can thiệp nhưng <b>giữ nguyên cấu hình</b>, duy trì qua lần khởi động lại. Phù hợp khi cắm sạc chậm / sạc trên xe.
     </div>
     <div class="mi-btn-row">
-      <button class="mi-btn" id="btnPause">Tạm dừng tăng tốc</button>
-      <button class="mi-btn primary" id="btnResume">Tiếp tục tăng tốc</button>
+      <button class="mi-btn" id="btnPause" data-i18n="btnPause">Tạm dừng tăng tốc</button>
+      <button class="mi-btn primary" id="btnResume" data-i18n="btnResume">Tiếp tục tăng tốc</button>
     </div>
     <div id="pauseStat" class="dynhint" style="font-size:12px;color:var(--dim);line-height:1.7;
          padding-top:10px;border-top:1px solid var(--card-3)"></div>
   </div>
 
   <!-- ---------- 恢复原厂 + 诊断（合并）---------- -->
-  <div class="mi-sec">Bảo trì & Chẩn đoán</div>
+  <div class="mi-sec" data-i18n="secMaint">Bảo trì & Chẩn đoán</div>
 
   <div class="mi-card pad">
-    <div style="font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:12px">
+    <div data-i18n-html="restoreDescHtml" style="font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:12px">
       Khôi phục mặc định: gỡ toàn bộ can thiệp và chuyển sang chế độ Mặc định, sau khi khởi động lại sẽ không tự chạy. <b>Không xóa cấu hình, không gỡ module</b>.<br>
       Khác với "Tạm dừng": muốn tăng tốc lại cần chọn lại chế độ Mạnh/Dịu.
     </div>
-    <button class="mi-btn danger" id="btnRestore" style="width:100%">Khôi phục mặc định 1 chạm</button>
+    <button class="mi-btn danger" id="btnRestore" data-i18n="btnRestore" style="width:100%">Khôi phục mặc định 1 chạm</button>
 
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--card-3)">
       <div class="switchrow">
         <div>
-          <div style="font-size:13.5px;font-weight:600">Ghi nhật ký hoạt động</div>
-          <div style="font-size:11.5px;color:var(--dim);margin-top:2px">
+          <div style="font-size:13.5px;font-weight:600" data-i18n="logTitle">Ghi nhật ký hoạt động</div>
+          <div style="font-size:11.5px;color:var(--dim);margin-top:2px" data-i18n="logSub">
             Lưu tại /data/adb, tự xoay vòng khi quá 256KB
           </div>
         </div>
         <div class="pillrow" id="logEnRow">
-          <button class="pill on" data-le="0" id="logEnOff">Tắt</button>
-          <button class="pill"    data-le="1" id="logEnOn">Bật</button>
+          <button class="pill on" data-le="0" id="logEnOff" data-i18n="pillOff">Tắt</button>
+          <button class="pill"    data-le="1" id="logEnOn" data-i18n="pillOn">Bật</button>
         </div>
       </div>
-      <button class="mi-btn" id="btnLogDump" style="width:100%;margin-top:12px">Xuất gói chẩn đoán</button>
+      <button class="mi-btn" id="btnLogDump" data-i18n="btnLogDump" style="width:100%;margin-top:12px">Xuất gói chẩn đoán</button>
       <div id="logDumpOut" style="font-size:12px;color:var(--dim);line-height:1.5;margin-top:8px;white-space:pre-wrap;word-break:break-all"></div>
 
       <!-- ★ v3570：一键健康检查 -->
-      <button class="mi-btn primary" id="btnHealth" style="width:100%;margin-top:12px">Kiểm tra sức khỏe & CPU</button>
+      <button class="mi-btn primary" id="btnHealth" data-i18n="btnHealth" style="width:100%;margin-top:12px">Kiểm tra sức khỏe & CPU</button>
       <div id="healthOut" style="margin-top:10px"></div>
     </div>
   </div>
@@ -1887,32 +2058,32 @@ code{
      ============================================================ -->
 <div class="mi-page" id="page2">
 
-  <div class="mi-sec">Chế độ tăng tốc</div>
+  <div class="mi-sec" data-i18n="secGear">Chế độ tăng tốc</div>
 
   <div class="mi-card pad">
     <div class="mi-seg" id="gearSeg">
-      <button class="tab" data-a="1">Mạnh<small>Nhanh nhất</small></button>
-      <button class="tab" data-a="2">Dịu<small>Ít nóng</small></button>
-      <button class="tab" data-a="3">Mặc định<small>Tắt tăng tốc</small></button>
+      <button class="tab" data-a="1"><span data-i18n="modeFast">Mạnh</span><small data-i18n="modeFastSub">Nhanh nhất</small></button>
+      <button class="tab" data-a="2"><span data-i18n="modeMild">Dịu</span><small data-i18n="modeMildSub">Ít nóng</small></button>
+      <button class="tab" data-a="3"><span data-i18n="modeDefault">Mặc định</span><small data-i18n="modeDefaultSub">Tắt tăng tốc</small></button>
     </div>
-    <div class="hint" id="gearHint">
+    <div class="hint" id="gearHint" data-i18n-html="gearHintInitHtml">
       Có hiệu lực sau ~2 giây. Chế độ "Mặc định" trả quyền về hệ thống.<br>
       Nếu chỉ muốn dừng tạm thời — hãy dùng nút "Tạm dừng" ở trang chủ.
     </div>
   </div>
 
-  <div class="mi-sec">Tham số dòng sạc</div>
+  <div class="mi-sec" data-i18n="secCurrentParams">Tham số dòng sạc</div>
 
   <div class="mi-card pad">
     <div id="votHint" class="dynhint" style="font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:12px"></div>
 
     <div class="votrow">
-      <div class="votlabel">Tổng dòng sạc<span class="votunit">mA</span></div>
+      <div class="votlabel"><span data-i18n="votTotalLabel">Tổng dòng sạc</span><span class="votunit">mA</span></div>
       <input type="text" id="votIbat" inputmode="numeric" pattern="[0-9]*"
              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
              maxlength="5" min="1000" max="14100" step="100">
     </div>
-    <div class="votnote">
+    <div class="votnote" data-i18n-html="votNoteHtml">
       Dòng tiêm thực tế = <b>Tổng dòng × Hệ số giảm nhiệt</b>, không phải dòng cố định.<br>
       Mặc định <b id="votIbatDef">14100</b> mA = <b>định mức DT gốc trên iQOO Z9 CN</b> (công suất đỉnh thực tế khoảng <b>65–75W</b> với sạc 80W FlashCharge).<br>
       <b>14100 × 4.45V ≈ 62.7W là công suất lý thuyết phía pin</b>, 
@@ -1922,14 +2093,14 @@ code{
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--card-3)">
       <div class="switchrow">
         <div>
-          <div style="font-size:13.5px;font-weight:600">Bật điều khiển trực tiếp (PMIC Voter)</div>
-          <div style="font-size:11.5px;color:var(--dim);margin-top:2px">
+          <div style="font-size:13.5px;font-weight:600" data-i18n="votEnableTitle">Bật điều khiển trực tiếp (PMIC Voter)</div>
+          <div style="font-size:11.5px;color:var(--dim);margin-top:2px" data-i18n="votEnableSub">
             Tiêm trực tiếp vào kênh DCHG_FCC của PMIC
           </div>
         </div>
         <div class="pillrow" id="votModeRow">
-          <button class="pill on"  data-vm="0" id="votModeOff">Tắt</button>
-          <button class="pill"     data-vm="1" id="votModeOn">Bật</button>
+          <button class="pill on"  data-vm="0" id="votModeOff" data-i18n="pillOff">Tắt</button>
+          <button class="pill"     data-vm="1" id="votModeOn" data-i18n="pillOn">Bật</button>
         </div>
       </div>
     </div>
@@ -1938,10 +2109,10 @@ code{
   </div>
 
   <div class="mi-btn-row">
-    <button class="mi-btn primary" id="btnVotSave" disabled>Lưu cài đặt</button>
+    <button class="mi-btn primary" id="btnVotSave" data-i18n="btnSaveSettings" disabled>Lưu cài đặt</button>
   </div>
 
-  <div class="mi-sec">Phân bậc dòng theo % pin</div>
+  <div class="mi-sec" data-i18n="secSegCurrent">Phân bậc dòng theo % pin</div>
 
   <div class="mi-card pad">
     <!-- ============================================================
@@ -1965,14 +2136,14 @@ code{
     <table class="segtable">
       <thead>
         <tr>
-          <th>Khoảng % pin</th>
-          <th>Dòng yêu cầu</th>
+          <th data-i18n="thSocRange">Khoảng % pin</th>
+          <th data-i18n="thReqCurrent">Dòng yêu cầu</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
 
-    <div class="votnote" style="margin-top:12px">
+    <div class="votnote" data-i18n-html="segNoteHtml" style="margin-top:12px">
       Dòng thực tế = <b>min(Dòng bậc này, Tổng dòng × Hệ số giảm nhiệt)</b>.<br>
       Giá trị ở đây chỉ có thể làm dòng <b>nhỏ hơn hoặc bằng</b> Tổng dòng.<br>
       Đặt 5 bậc bằng nhau (khuyên dùng) = đồng bộ theo Tổng dòng.
@@ -1980,13 +2151,13 @@ code{
   </div>
 
   <div class="mi-btn-row">
-    <button class="mi-btn primary" id="btnSave" disabled>Lưu phân bậc</button>
+    <button class="mi-btn primary" id="btnSave" data-i18n="btnSaveSeg" disabled>Lưu phân bậc</button>
   </div>
 
-  <div class="mi-sec">Ước tính dòng tiêm thực tế</div>
+  <div class="mi-sec" data-i18n="secEstInject">Ước tính dòng tiêm thực tế</div>
 
   <div class="mi-card pad">
-    <div class="dynhint" style="font-size:12px;color:var(--dim);line-height:1.7">
+    <div class="dynhint" id="estInjectBox" style="font-size:12px;color:var(--dim);line-height:1.7">
       Dòng tiêm được tính tự động, <b>không cần nhập tay</b>:<br>
       <b>Tổng dòng × Hệ số giảm nhiệt</b><br>
       Kết quả hiện tại: <b id="segCapTxt2">—</b> mA
@@ -2000,18 +2171,18 @@ code{
      ============================================================ -->
 <div class="mi-page" id="page3">
 
-  <div class="mi-sec">Trần dòng tĩnh</div>
+  <div class="mi-sec" data-i18n="secSafeCap">Trần dòng tĩnh</div>
 
   <div class="mi-card pad">
     <div id="safeHint" class="dynhint" style="font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:12px"></div>
 
     <div class="votrow">
-      <div class="votlabel">Trần dòng tĩnh<span class="votunit">mA</span></div>
+      <div class="votlabel"><span data-i18n="secSafeCap">Trần dòng tĩnh</span><span class="votunit">mA</span></div>
       <input type="text" id="safeCap" inputmode="numeric" pattern="[0-9]*"
              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
              maxlength="5" min="0" max="14100" step="100">
     </div>
-    <div class="votnote">
+    <div class="votnote" data-i18n-html="safeNoteHtml">
       Nhập <b>0</b> = không giới hạn thêm (khuyên dùng, để "Tổng dòng × Giảm nhiệt" tự quản).
     </div>
 
@@ -2019,38 +2190,38 @@ code{
          padding-top:10px;border-top:1px solid var(--card-3)"></div>
   </div>
 
-  <div class="mi-sec">Kiểm soát nhiệt độ & Mức dừng pin</div>
+  <div class="mi-sec" data-i18n="secThermSoc">Kiểm soát nhiệt độ & Mức dừng pin</div>
 
   <div class="mi-card pad">
     <div id="thermHint" class="dynhint" style="font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:12px"></div>
 
     <div class="switchrow">
       <div>
-        <div style="font-size:13.5px;font-weight:600">Bật kiểm soát nhiệt độ</div>
-        <div style="font-size:11.5px;color:var(--dim);margin-top:2px">
+        <div style="font-size:13.5px;font-weight:600" data-i18n="thermEnTitle">Bật kiểm soát nhiệt độ</div>
+        <div style="font-size:11.5px;color:var(--dim);margin-top:2px" data-i18n="thermEnSub">
           Khi tắt, các ngưỡng hạ dòng theo nhiệt độ của module sẽ ngưng hoạt động
         </div>
       </div>
       <div class="pillrow" id="thermEnRow">
-        <button class="pill on" data-te="0" id="thermEnOff">Tắt</button>
-        <button class="pill"    data-te="1" id="thermEnOn">Bật</button>
+        <button class="pill on" data-te="0" id="thermEnOff" data-i18n="pillOff">Tắt</button>
+        <button class="pill"    data-te="1" id="thermEnOn" data-i18n="pillOn">Bật</button>
       </div>
     </div>
 
     <div class="votrow">
-      <div class="votlabel">Bắt đầu giảm dòng<span class="votunit">Bo mạch 0.1°C</span></div>
+      <div class="votlabel"><span data-i18n="thermStartLabel">Bắt đầu giảm dòng</span><span class="votunit" data-i18n="unitBoardTemp">Bo mạch 0.1°C</span></div>
       <input type="text" id="thermStart" inputmode="numeric" pattern="[0-9]*"
              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
              maxlength="4" min="300" max="1000" step="5">
     </div>
     <div class="votrow">
-      <div class="votlabel">Dừng can thiệp<span class="votunit">Bo mạch 0.1°C</span></div>
+      <div class="votlabel"><span data-i18n="thermStopLabel">Dừng can thiệp</span><span class="votunit" data-i18n="unitBoardTemp">Bo mạch 0.1°C</span></div>
       <input type="text" id="thermStop" inputmode="numeric" pattern="[0-9]*"
              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
              maxlength="4" min="300" max="1000" step="5">
     </div>
 
-    <div class="votnote">
+    <div class="votnote" data-i18n-html="thermNoteHtml">
       Đơn vị 0.1°C: 650 = 65.0°C. Mặc định 65.0°C bắt đầu giảm dòng, 79.0°C trả về hệ thống.<br>
       Áp dụng cho <b>nhiệt bo mạch</b>; pin có ngưỡng bảo vệ riêng từ 40.5°C, ưu tiên kênh nóng hơn.
     </div>
@@ -2067,12 +2238,12 @@ code{
          ============================================================ -->
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--card-3)">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px">
-        <div style="font-size:13.5px;font-weight:600">Mức pin dừng can thiệp (SOC)</div>
+        <div style="font-size:13.5px;font-weight:600" data-i18n="socStopTitle">Mức pin dừng can thiệp (SOC)</div>
         <div id="socStopVal" style="font-size:20px;font-weight:700;color:var(--ok,#30a46c);
              font-variant-numeric:tabular-nums">90<span style="font-size:12px;
              font-weight:500;color:var(--dim);margin-left:1px">%</span></div>
       </div>
-      <div style="font-size:11.5px;color:var(--dim);line-height:1.6;margin-bottom:10px">
+      <div data-i18n-html="socStopDescHtml" style="font-size:11.5px;color:var(--dim);line-height:1.6;margin-bottom:10px">
         Khi pin đạt mức này, module sẽ ngừng tiêm dòng và trả quyền cho hệ thống tự hạ dòng cuối chu kỳ.<br>
         Kéo về <b>90%</b> nếu bạn đang bật giới hạn sạc 95% trong OriginOS; kéo <b>100%</b> = chạy tới đầy.
       </div>
@@ -2087,20 +2258,20 @@ code{
     </div>
 
     <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--card-3)">
-      <div style="font-size:12px;color:var(--dim);margin-bottom:6px">Các mốc giảm nhiệt hiện tại</div>
+      <div style="font-size:12px;color:var(--dim);margin-bottom:6px" data-i18n="thermLvlsTitle">Các mốc giảm nhiệt hiện tại</div>
       <div id="thermLvlList" class="dynhint" style="font-size:12.5px;line-height:1.8"></div>
     </div>
   </div>
 
   <div class="mi-btn-row">
-    <button class="mi-btn primary" id="btnSafeSave" disabled>Lưu cài đặt</button>
+    <button class="mi-btn primary" id="btnSafeSave" data-i18n="btnSaveSettings" disabled>Lưu cài đặt</button>
   </div>
 
   <!-- 版本页脚：只标机型适配，不含任何署名信息 -->
   <div class="credit">
     <div class="credit-l1">iQOO Z9 CN (V2361A)</div>
-    <div class="credit-l2">Bản tối ưu riêng & Việt hóa</div>
-    <div class="credit-l3">Snapdragon 7 Gen 3 (SM7550) · Tăng tốc sạc VFCS<br>Xem phiên bản trong mục Module</div>
+    <div class="credit-l2" data-i18n="creditL2">Bản tối ưu riêng · Đa ngôn ngữ</div>
+    <div class="credit-l3" data-i18n-html="creditL3Html">Snapdragon 7 Gen 3 (SM7550) · Tăng tốc sạc VFCS<br>Xem phiên bản trong mục Module</div>
   </div>
 
 </div>
@@ -2121,7 +2292,7 @@ code{
           <path d="M10.2 20v-5.4h3.6V20"/>
         </svg>
       </span>
-      <span class="lb">Tổng quan</span>
+      <span class="lb" data-i18n="navHome">Tổng quan</span>
     </button>
     <button class="mi-tab" data-page="2">
       <span class="ic">
@@ -2131,7 +2302,7 @@ code{
           <path d="M13.4 2.6 5.6 13.4h5.2l-.9 8 7.8-10.8h-5.2l.9-8z"/>
         </svg>
       </span>
-      <span class="lb">Sạc nhanh</span>
+      <span class="lb" data-i18n="navCharge">Sạc nhanh</span>
     </button>
     <button class="mi-tab" data-page="3">
       <span class="ic">
@@ -2143,15 +2314,244 @@ code{
           <path d="M2.8 10h4.4M2.8 14h4.4M16.8 10h4.4M16.8 14h4.4"/>
         </svg>
       </span>
-      <span class="lb">Nâng cao</span>
+      <span class="lb" data-i18n="navAdv">Nâng cao</span>
     </button>
 </div>
 </div>
 
 <div id="toast"></div>
+<script src="i18n.js"></script>
 <script>
 (function(){
 "use strict";
+
+var I18N = window.Z9_I18N || {
+  SUPPORTED: ['vi','en','ru','zh','zh-TW'],
+  NATIVE_NAMES: {'vi':'Tiếng Việt','en':'English','ru':'Русский','zh':'zh','zh-TW':'zh-TW'},
+  LANG_BUTTON_LABELS: {'vi':'Ngôn ngữ: Tiếng Việt','en':'Language: English','ru':'Язык: Русский','zh':'ZH','zh-TW':'ZH-TW'},
+  STORAGE_KEY: 'ui_lang',
+  getPref: function(){ return 'auto'; },
+  setPref: function(p){ return p; },
+  getDetectedLang: function(){ return 'en'; },
+  setDeviceLocaleRaw: function(){ return 'en'; },
+  getLang: function(){ return 'en'; },
+  t: function(k){ return k; },
+  translateBackend: function(s){ return s; }
+};
+var UI_LANG_FILE = '/data/adb/iqoo_z9_cn_charge_boost.ui_lang';
+var _syncHeadFn = null;
+
+function tr(key, vars){ return I18N.t(key, vars); }
+function trBk(str){ return I18N.translateBackend(str); }
+
+function getSegNames(){
+  return [tr('segLow'), tr('segMid'), tr('segPeak'), tr('segMid2'), tr('segLow2')];
+}
+
+function applyStaticI18n(){
+  var lang = I18N.getLang();
+  try{ document.documentElement.setAttribute('lang', lang); }catch(e){}
+  try{ document.title = tr('appTitle'); }catch(e){}
+
+  var btnTxt = $('langBtnTxt');
+  if (btnTxt){
+    btnTxt.textContent = (I18N.LANG_BUTTON_LABELS && I18N.LANG_BUTTON_LABELS[lang]) || tr('langBtn');
+  }
+
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++){
+    var k = nodes[i].getAttribute('data-i18n');
+    if (k) nodes[i].textContent = tr(k);
+  }
+  var hnodes = document.querySelectorAll('[data-i18n-html]');
+  for (var j = 0; j < hnodes.length; j++){
+    var hk = hnodes[j].getAttribute('data-i18n-html');
+    if (hk) hnodes[j].innerHTML = tr(hk);
+  }
+
+  var capWinEl = $('capWin');
+  var curW = capWinEl ? capWinEl.textContent : '63';
+  var capTheoryRow = $('capTheoryRow');
+  if (capTheoryRow) capTheoryRow.innerHTML = tr('capTheoryBattHtml', { w: escapeHtml(curW) });
+
+  var segCapEl = $('segCapTxt2');
+  var curSegCap = segCapEl ? segCapEl.textContent : '—';
+  var estBox = $('estInjectBox');
+  if (estBox) estBox.innerHTML = tr('estInjectHtml', { val: escapeHtml(curSegCap) });
+
+  if (!STATE.data){
+    setText('tSub', tr('heroTempSub', { tb: '—', tc: '—' }));
+  }
+}
+
+function applyI18nAll(){
+  applyStaticI18n();
+  if (BRIDGE && BRIDGE !== 'ksu'){
+    showErr(tr('errNotKsu'));
+  }
+  if (STATE.data){
+    renderAll(STATE.data);
+    if (!isEditingInput()){
+      buildTable(STATE.data);
+    }
+    markCurSeg(STATE.data);
+    renderSegHint(STATE.data);
+    syncDirty();
+  } else {
+    if (SERVICE_STATE) setServiceState(SERVICE_STATE);
+    else setText('tSub', tr('heroTempSub', { tb: '—', tc: '—' }));
+    buildPlaceholderTable();
+  }
+  if (HEALTH_LAST && typeof renderHealthReport === 'function'){
+    renderHealthReport(HEALTH_LAST, true);
+  }
+  if (typeof _syncHeadFn === 'function') _syncHeadFn();
+}
+
+function persistLangFile(pref){
+  if (BRIDGE !== 'ksu') return;
+  if (!/^(auto|vi|en|ru|zh|zh-TW)$/.test(pref)) return;
+  exec("printf '%s\\n' '" + pref + "' > " + UI_LANG_FILE + " 2>/dev/null", 3000);
+}
+
+function selectLang(pref){
+  var saved = I18N.setPref(pref);
+  persistLangFile(saved);
+  applyI18nAll();
+  var active = I18N.getLang();
+  var nativeName = (I18N.NATIVE_NAMES && I18N.NATIVE_NAMES[active]) || active;
+  if (saved === 'auto'){
+    toast(tr('langChangedAuto', { lang: nativeName }), 'ok');
+  } else {
+    toast(tr('langChanged', { lang: nativeName }), 'ok');
+  }
+}
+
+function openLangModal(){
+  var old = $('langMask');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+
+  var pref = I18N.getPref();
+  var detLang = I18N.getDetectedLang();
+  var detName = (I18N.NATIVE_NAMES && I18N.NATIVE_NAMES[detLang]) || detLang;
+
+  var mask = document.createElement('div');
+  mask.id = 'langMask';
+  mask.className = 'lang-mask';
+
+  var sheet = document.createElement('div');
+  sheet.className = 'lang-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+
+  var head = document.createElement('div');
+  head.className = 'lang-head';
+  var title = document.createElement('div');
+  title.className = 'lang-title';
+  title.textContent = tr('langModalTitle');
+  var closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'lang-close';
+  closeBtn.setAttribute('aria-label', tr('langClose'));
+  closeBtn.textContent = '×';
+  head.appendChild(title);
+  head.appendChild(closeBtn);
+  sheet.appendChild(head);
+
+  var list = document.createElement('div');
+  list.className = 'lang-list';
+
+  var options = [
+    { id: 'auto', name: tr('langAuto'), sub: tr('langAutoSub', { lang: detName }), code: 'AUTO' }
+  ];
+  for (var i = 0; i < I18N.SUPPORTED.length; i++){
+    var code = I18N.SUPPORTED[i];
+    options.push({
+      id: code,
+      name: (I18N.NATIVE_NAMES && I18N.NATIVE_NAMES[code]) || code,
+      sub: (I18N.LANG_BUTTON_LABELS && I18N.LANG_BUTTON_LABELS[code]) || '',
+      code: code.toUpperCase()
+    });
+  }
+
+  function close(){
+    if (mask.parentNode) mask.parentNode.removeChild(mask);
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e){
+    if (e && e.key === 'Escape') close();
+  }
+
+  for (var j = 0; j < options.length; j++){
+    (function(opt){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-item' + (pref === opt.id ? ' on' : '');
+      btn.setAttribute('data-lang-opt', opt.id);
+
+      var left = document.createElement('span');
+      left.className = 'lang-item-l';
+      var nm = document.createElement('span');
+      nm.className = 'lang-item-name';
+      nm.textContent = opt.name;
+      left.appendChild(nm);
+      if (opt.sub){
+        var sb = document.createElement('span');
+        sb.className = 'lang-item-sub';
+        sb.textContent = opt.sub;
+        left.appendChild(sb);
+      }
+
+      var right = document.createElement('span');
+      right.className = 'lang-item-r';
+      var badge = document.createElement('span');
+      badge.className = 'lang-code';
+      badge.textContent = opt.code;
+      right.appendChild(badge);
+      right.insertAdjacentHTML('beforeend',
+        '<svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>');
+
+      btn.appendChild(left);
+      btn.appendChild(right);
+      btn.onclick = function(){
+        close();
+        selectLang(opt.id);
+      };
+      list.appendChild(btn);
+    })(options[j]);
+  }
+
+  sheet.appendChild(list);
+  mask.appendChild(sheet);
+
+  closeBtn.onclick = close;
+  mask.onclick = function(e){ if (e.target === mask) close(); };
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(mask);
+}
+
+function detectDeviceLocale(){
+  if (BRIDGE !== 'ksu') return;
+  var prevLang = I18N.getLang();
+  var hasLocalPref = false;
+  try{ hasLocalPref = !!localStorage.getItem(I18N.STORAGE_KEY); }catch(e){}
+  var cmd = "getprop persist.sys.locale 2>/dev/null; echo '__SEP__'; getprop ro.product.locale 2>/dev/null; echo '__SEP__'; cat " + UI_LANG_FILE + " 2>/dev/null";
+  exec(cmd, 3000).then(function(r){
+    if (!r || r.code !== 0) return;
+    var parts = String(r.stdout || '').split('__SEP__');
+    var p1 = (parts[0] || '').trim().split(/\r?\n/)[0].trim();
+    var p2 = (parts[1] || '').trim().split(/\r?\n/)[0].trim();
+    var pFile = (parts[2] || '').trim().split(/\r?\n/)[0].trim();
+    var raw = p1 || p2;
+    if (raw) I18N.setDeviceLocaleRaw(raw);
+    if (!hasLocalPref && pFile){
+      I18N.setPref(pFile);
+    }
+    if (I18N.getLang() !== prevLang){
+      applyI18nAll();
+    }
+  });
+}
 
 // ============================================================
 //  KernelSU 桥接
@@ -2424,12 +2824,12 @@ function askConfirm(msg, onOk, opt){
 
   var btnC = document.createElement('button');
   btnC.className = 'ask-btn';
-  btnC.textContent = opt.cancel || 'Hủy';
+  btnC.textContent = opt.cancel || tr('btnCancel');
   btnC.onclick = function(){ close(); };
 
   var btnO = document.createElement('button');
   btnO.className = 'ask-btn' + (opt.danger ? ' danger' : ' primary');
-  btnO.textContent = opt.ok || 'Xác nhận';
+  btnO.textContent = opt.ok || tr('btnConfirm');
   btnO.onclick = function(){
     close();
     if (typeof onOk === 'function') onOk();
@@ -2472,7 +2872,6 @@ function segLabel(b, key){
   return m[key] || key;
 }
 var SEG_KEYS  = ['low','mid','peak','mid2','low2'];
-var SEG_NAMES = ['Pin thấp','Trung thấp','Pin giữa','Trung cao','Pin cao'];
 
 // 当前 SOC 属于哪一段
 function curSeg(soc, b){
@@ -2515,7 +2914,8 @@ var STATE = {
   thermEnDirty: null,      // 0/1，待保存的温控总开关
   socStopDirty: null,      // ★ v3536：待保存的「停止介入电量」（%）
   safeDirty: null,         // 未保存的静态封顶数值 {safeCap: 0}
-  snapAt: 0                // 上次写本地快照的时间戳（写快照的节流基准）
+  snapAt: 0,               // 上次写本地快照的时间戳（写快照的节流基准）
+  gen: 0                   // Monotonic save generation to discard stale in-flight polls
 };
 
 // ============================================================
@@ -2540,10 +2940,10 @@ function setServiceState(st){
   var txt   = $('svcTxt');
 
   var T = {
-    run:  ['Đang hoạt động', 'st-ok',   'on',  'Đang chạy'],
-    stop: ['Đã dừng',        'st-idle', 'off', 'Đã dừng'],
-    idle: ['Đang chờ',       'st-idle', 'off', 'Đang chờ'],
-    bad:  ['Mất kết nối',    'st-bad',  'off', 'Mất kết nối']
+    run:  [tr('stRun'),  'st-ok',   'on',  tr('stRunShort')],
+    stop: [tr('stStop'), 'st-idle', 'off', tr('stStop')],
+    idle: [tr('stIdle'), 'st-idle', 'off', tr('stIdle')],
+    bad:  [tr('stBad'),  'st-bad',  'off', tr('stBad')]
   }[st] || ['—', 'st-idle', 'off', '—'];
 
   setText('miTitle', T[0]);
@@ -2610,8 +3010,8 @@ function renderMonitor(d){
   var pw = d.power;
 
   if (!isCharging){
-    setHTML('vPower', 'Chờ');
-    setText('pSub', 'Chưa cắm sạc');
+    setHTML('vPower', escapeHtml(tr('heroStandby')));
+    setText('pSub', tr('heroNotCharging'));
     setAttr('mPower', 'data-lv', '');
   } else if (pw === null || pw === undefined){
     setHTML('vPower', '—<small>W</small>');
@@ -2622,8 +3022,8 @@ function renderMonitor(d){
     setHTML('vPower', pwTxt + '<small>W</small>');
     pulseIfChanged('pw', $('vPower'), pwTxt);
     setAttr('mPower', 'data-lv', pwW >= 35 ? 'hi' : (pwW >= 20 ? 'mid' : 'lo'));
-    var srcTxt = d.powerSrc === 'in' ? 'Đo đầu vào' : 'Đo phía pin';
-    var protoTxt = (d.protocol && String(d.protocol).trim()) ? String(d.protocol).trim() : '';
+    var srcTxt = d.powerSrc === 'in' ? tr('srcInput') : tr('srcBattery');
+    var protoTxt = (d.protocol && String(d.protocol).trim()) ? trBk(String(d.protocol).trim()) : '';
     setText('pSub', protoTxt ? (protoTxt + ' · ' + srcTxt) : srcTxt);
   }
 
@@ -2632,8 +3032,10 @@ function renderMonitor(d){
   var tc = (d.tempBatt  === null || d.tempBatt  === undefined) ? null
          : (d.temp && d.tempBoard === undefined ? d.temp / 10 : d.tempBatt / 10);
   if (tb === null && tc === null && d.temp !== null && d.temp !== undefined){ tb = d.temp / 10; }
-  setText('tSub', 'Bo mạch ' + (tb === null ? '—' : tb.toFixed(1) + '°C')
-                 + ' · Pin ' + (tc === null ? '—' : tc.toFixed(1) + '°C'));
+  setText('tSub', tr('heroTempSub', {
+    tb: tb === null ? '—' : tb.toFixed(1) + '°C',
+    tc: tc === null ? '—' : tc.toFixed(1) + '°C'
+  }));
 
   if (tb === null && tc === null){
     setHTML('vTemp', '—<small>°C</small>');
@@ -2682,21 +3084,21 @@ function renderMonitor(d){
   } else {
     var sign = ia > 0 ? '+' : '';
     var iaTxt = ia.toFixed(2);
-    var tag = ia > 0.05 ? 'Sạc' : (ia < -0.05 ? 'Xả' : '');
-    setHTML('vIbat', sign + iaTxt + '<small>A</small>' + (tag ? '<i class="cvtag">' + tag + '</i>' : ''));
+    var tag = ia > 0.05 ? tr('tagCharging') : (ia < -0.05 ? tr('tagDischarging') : '');
+    setHTML('vIbat', sign + iaTxt + '<small>A</small>' + (tag ? '<i class="cvtag">' + escapeHtml(tag) + '</i>' : ''));
     pulseIfChanged('ibat', $('vIbat'), sign + iaTxt + tag);
   }
   setHTML('vChgV', fmt(d.chgV, 1000, 2) + '<small>V</small>');
 
   // ---- 底部信息行 ----
   var bits = [];
-  bits.push('Node ' + (d.node === null ? '—' : d.node + ' mA'));
-  if (d.ibus !== null) bits.push('Đầu vào ' + Math.round(d.ibus) + ' mA');
-  if (d.ocv !== null)  bits.push('OCV pin ' + Math.round(d.ocv / 1000) + ' mV');
-  if (d.vfloat !== null) bits.push('vfloat ' + Math.round(d.vfloat) + ' mV');
+  bits.push(tr('metaNode') + ' ' + (d.node === null ? '—' : d.node + ' mA'));
+  if (d.ibus !== null) bits.push(tr('metaInput') + ' ' + Math.round(d.ibus) + ' mA');
+  if (d.ocv !== null)  bits.push(tr('metaOcv') + ' ' + Math.round(d.ocv / 1000) + ' mV');
+  if (d.vfloat !== null) bits.push(tr('metaVfloat') + ' ' + Math.round(d.vfloat) + ' mV');
   if (d.thermState !== null){
-    var ts = ['Bình thường','Cảnh báo','Giảm A','Giảm B','Đã trả hệ thống'][d.thermState];
-    if (ts) bits.push('Nhiệt: ' + ts);
+    var ts = [tr('tsNormal'),tr('tsWarn'),tr('tsStepA'),tr('tsStepB'),tr('tsReleased')][d.thermState];
+    if (ts) bits.push(tr('metaTherm') + ': ' + ts);
   }
   setHTML('metaHint', bits.join(' · ').replace(/</g,'&lt;'));
 
@@ -2708,8 +3110,8 @@ function renderMonitor(d){
   var lbl = ('0' + now.getHours()).slice(-2) + ':' +
             ('0' + now.getMinutes()).slice(-2) + ':' +
             ('0' + now.getSeconds()).slice(-2);
-  if (d && d._src === 'snap')       lbl += ' · Dữ liệu cũ, đang cập nhật';
-  else if (d && d._src === 'stale') lbl += ' · Bộ đệm, đang làm mới';
+  if (d && d._src === 'snap')       lbl += ' · ' + tr('srcSnap');
+  else if (d && d._src === 'stale') lbl += ' · ' + tr('srcStale');
   setText('updTxt', lbl);
 }
 
@@ -2729,19 +3131,17 @@ function renderFactory(d){
   box.innerHTML = '';
 
   var line1 = document.createElement('div');
-  line1.innerHTML = '<b>Chế độ Mặc định: Chưa đọc được bảng Device Tree</b>';
+  line1.innerHTML = tr('factoryDtTitleHtml');
   box.appendChild(line1);
 
   var step = document.createElement('div');
   step.className = 'capstep';
-  step.textContent =
-    'Module sẽ dùng giá trị gốc đã sao lưu (hoặc trả về 0 mặc định trên V2361A). ' +
-    'Chức năng tăng tốc sạc vẫn hoạt động bình thường.';
+  step.textContent = tr('factoryDtBody');
   box.appendChild(step);
 
   var tip = document.createElement('div');
   tip.className = 'capstep';
-  tip.textContent = 'Kiểm tra bằng dòng lệnh: sh ' + BIN + ' factory raw';
+  tip.textContent = tr('factoryDtTip', { bin: BIN });
   box.appendChild(tip);
 }
 
@@ -2761,13 +3161,12 @@ function renderWhy(d){
   var extra = '';
   if (d.soc !== null && d.soc !== undefined && d.bounds &&
       d.soc > d.bounds.max){
-    extra = ' Để thấy thay đổi ngay, hãy xả pin xuống dưới ' + d.bounds.max +
-            '% rồi cắm sạc lại.';
+    extra = tr('whySocExtra', { max: d.bounds.max });
   }
 
   bar.style.display = '';
-  bar.innerHTML = '<span class="wi">Lưu ý</span><span>' +
-                  escapeHtml(why) + escapeHtml(extra) + '</span>';
+  bar.innerHTML = '<span class="wi">' + escapeHtml(tr('whyBadge')) + '</span><span>' +
+                  escapeHtml(trBk(why)) + escapeHtml(extra) + '</span>';
 }
 
 // 最小 HTML 转义。★ v3.5.11 补上引号：
@@ -2790,7 +3189,7 @@ function renderTabs(d){
     var a = parseInt(tabs[i].getAttribute('data-a'), 10);
     setElClass(tabs[i], 'tab' + (a === d.active ? ' on' : ''));
   }
-  var names = {1:'Mạnh', 2:'Dịu', 3:'Mặc định'};
+  var names = {1:tr('modeFast'), 2:tr('modeMild'), 3:tr('modeDefault')};
 
   var capTxt = '';
   if (d.calMax !== null && d.calMax !== undefined && Number(d.calMax) > 0){
@@ -2799,17 +3198,16 @@ function renderTabs(d){
     if (_dt > 0 && _dt !== _mx){
       // 允许值高于 DT 声明值时，两个数都显示 —— 否则用户会疑惑
       // "驱动只写了 14100，凭什么界面让我填 15600"。
-      capTxt = ' (Trần ' + _mx + ' mA · DT ' + _dt + ' mA)';
+      capTxt = tr('gearCapDual', { mx: _mx, dt: _dt });
     } else {
-      capTxt = ' (Trần ' + _mx + ' mA)';
+      capTxt = tr('gearCapSingle', { mx: _mx });
     }
   }
 
   if (d.active === 3){
-    setText('gearHint', 'Chế độ Mặc định: đã trả quyền điều khiển cho hệ thống.');
+    setText('gearHint', tr('gearHintDefault'));
   } else {
-    setText('gearHint',
-      'Đang dùng chế độ "' + (names[d.active] || d.active) + '".' + capTxt);
+    setText('gearHint', tr('gearHintActive', { name: names[d.active] || d.active, cap: capTxt }));
   }
 }
 
@@ -2842,11 +3240,12 @@ function buildTable(d){
     tr.className = 'segrow';
 
     // 段标签
+    var segNames = getSegNames();
     var td1 = document.createElement('td');
     td1.className = 'seg';
     td1.setAttribute('data-seg', key);
     td1.innerHTML = segLabel(d.bounds, key) +
-      '<br><span style="opacity:.65">' + SEG_NAMES[i] + '</span>';
+      '<br><span style="opacity:.65">' + escapeHtml(segNames[i]) + '</span>';
     tr.appendChild(td1);
 
     // 电流输入框
@@ -3005,7 +3404,7 @@ function onInput(ev){
   if (raw === ''){ this.className = ''; setBadge(key, ''); return; }
 
   var n = parseInt(raw, 10);
-  if (isNaN(n)){ this.className = 'danger'; setBadge(key, 'Không hợp lệ'); return; }
+  if (isNaN(n)){ this.className = 'danger'; setBadge(key, tr('badgeInvalid')); return; }
 
   var cap = parseInt(d.calMax, 10);
   if (isNaN(cap) || cap <= 0) cap = 14100;    // 后端没给上限时按本机 DT 兜底
@@ -3016,13 +3415,13 @@ function onInput(ev){
   // 越界钳制提示（不自动改值，避免用户打字时被抢改）
   if (n < 0 || n > cap){
     this.className = 'danger';
-    setBadge(key, 'Vượt 0~' + cap);
+    setBadge(key, tr('badgeExceed', { cap: cap }));
   } else if (n < danger){
     this.className = 'danger';
-    setBadge(key, n === 0 ? 'Sẽ dừng sạc' : 'Công suất tụt về ~13W');
+    setBadge(key, n === 0 ? tr('badgeStopChg') : tr('badgeDrop13w'));
   } else if (validList.length && validList.indexOf(String(n)) < 0){
     this.className = 'changed';
-    setBadge(key, 'Khác nấc chuẩn');
+    setBadge(key, tr('badgeNonStd'));
   } else {
     var cur = parseInt(d.cal ? d.cal[key] : NaN, 10);
     this.className = (n === cur) ? '' : 'changed';
@@ -3054,7 +3453,7 @@ function onInputBlur(ev){
     this.className = '';
     setBadge(key, '');
     syncDirty();
-    if (raw !== '') noticeOnce('Giá trị phải trong khoảng 0~' + cap + ', đã hoàn tác');
+    if (raw !== '') noticeOnce(tr('errSegRevert', { cap: cap }));
   }
 }
 
@@ -3090,7 +3489,7 @@ function syncDirty(){
   var b = $('btnSave');
   if (b){
     b.disabled = !STATE.editing;
-    b.textContent = STATE.editing ? ('Lưu thay đổi (' + cnt + ')') : 'Lưu thay đổi';
+    b.textContent = STATE.editing ? tr('btnSaveChangesCount', { n: cnt }) : tr('btnSaveSeg');
   }
 }
 
@@ -3099,20 +3498,21 @@ function buildPlaceholderTable(){
   if (!tb) return;          // ★ v3526：分段表 UI 已下线
   tb.innerHTML = '';
   var b = {min:5, t1:45, t2:60, t3:65, t4:75, max:84};
+  var segNames = getSegNames();
   for (var i = 0; i < SEG_KEYS.length; i++){
-    var tr = document.createElement('tr');
+    var trEl = document.createElement('tr');
 
     var td1 = document.createElement('td');
     td1.className = 'seg';
     td1.innerHTML = segLabel(b, SEG_KEYS[i]) +
-      '<br><span style="opacity:.65">' + SEG_NAMES[i] + '</span>';
-    tr.appendChild(td1);
+      '<br><span style="opacity:.65">' + escapeHtml(segNames[i]) + '</span>';
+    trEl.appendChild(td1);
 
     var td2 = document.createElement('td');
-    td2.innerHTML = '<span style="color:var(--dim)">Đang tải…</span>';
-    tr.appendChild(td2);
+    td2.innerHTML = '<span style="color:var(--dim)">' + escapeHtml(tr('stLoadingEllipsis')) + '</span>';
+    trEl.appendChild(td2);
 
-    tb.appendChild(tr);
+    tb.appendChild(trEl);
   }
 }
 
@@ -3138,7 +3538,7 @@ function markCurSeg(d){
 //   5 个已不存在的元素（有 el 判空不会崩，但纯属空转）。
 var VOT_KEYS = ['votIbat'];
 var VOT_TITLES = {
-  votIbat:'Tổng dòng sạc'
+  votIbat:'votTotalLabel'
 };
 // 键名 -> setcal 的段名
 var VOT_SEG = {
@@ -3185,8 +3585,7 @@ function renderVoter(d){
   var hint = $('votHint');
 
   if (!v){
-    if (hint) hint.innerHTML = '<b>Phiên bản này không có điều khiển trực tiếp</b><br>' +
-      'Backend không trả về trạng thái voter, hãy kiểm tra lại phiên bản module.';
+    if (hint) hint.innerHTML = tr('votMissingHtml');
     setVoterDisabled(true);
     return;
   }
@@ -3197,29 +3596,33 @@ function renderVoter(d){
     // 只有你在 root 终端用 votset 手动钉住时才会是一个别的名字，
     // 所以这里按名字逐个翻译，认不出来的名字原样显示。
     var VOT_TGT_NAME = {
-      'DCHG_FCC':'Hạn mức dòng sạc (mA)', 'USER_FCC':'Hạn mức dòng sạc',
-      'USER_IBAT':'Dòng pin (theo %, đã bỏ)', 'USER_IBUS':'Dòng vào bus',
-      'USER_INPUT':'Đầu vào (theo %, đã bỏ)', 'USB_ICL':'Giới hạn dòng USB'
+      'DCHG_FCC': tr('votTgt_DCHG_FCC'),
+      'USER_FCC': tr('votTgt_USER_FCC'),
+      'USER_IBAT': tr('votTgt_USER_IBAT'),
+      'USER_IBUS': tr('votTgt_USER_IBUS'),
+      'USER_INPUT': tr('votTgt_USER_INPUT'),
+      'USB_ICL': tr('votTgt_USB_ICL')
     };
     var tgtRaw = String(v.target || '').replace(/\s+/g, ' ').replace(/^ | $/g, '');
     var tgtName = tgtRaw ? tgtRaw.split(' ').map(function(n){
       return VOT_TGT_NAME[n] || n;
-    }).join(' + ') : 'Chưa nhận diện';
+    }).join(' + ') : tr('votUnknownTgt');
     // ★ v3.5.11：tgtRaw / tgtName 一律转义。
     //   这一页手里握着 ksu.exec（任意 root 执行），任何未转义的内插
     //   都是"能执行 root 的 XSS"。数据源虽是本机守护，但 votset 允许
     //   手动钉任意目标名，votdiag 会把 votable 目录下的名字原样吐出 ——
     //   那已经不完全是可信常量了。
-    hint.innerHTML = '<b style="color:var(--ok,#30a46c)">✓ Máy hỗ trợ điều khiển trực tiếp (PMIC Voter)</b><br>' +
-      'Kênh điều khiển: <b>' + escapeHtml(tgtName) + '</b>' +
-      (tgtRaw && tgtRaw !== tgtName ? ' (' + escapeHtml(tgtRaw) + ')' : '') +
-      ', tổng dòng ' + escapeHtml(v.ibat) + ' mA.' +
-      (v.mode ? '<br><b style="color:var(--warn,#d97706)">Đang bật điều khiển trực tiếp</b>' : '');
+    hint.innerHTML = tr('votReadyHtml', {
+      tgt: escapeHtml(tgtName),
+      raw: (tgtRaw && tgtRaw !== tgtName ? ' (' + escapeHtml(tgtRaw) + ')' : ''),
+      ibat: escapeHtml(v.ibat),
+      active: v.mode ? tr('votActiveNoticeHtml') : ''
+    });
     setVoterDisabled(false);
   } else {
-    hint.innerHTML = '<b style="color:var(--danger,#e5484d)">✗ Máy không hỗ trợ điều khiển trực tiếp</b><br>' +
-      escapeHtml(v.why || 'Không rõ nguyên nhân') +
-      '<br><span style="opacity:.75">Khác biệt phần cứng, không phải lỗi.</span>';
+    hint.innerHTML = tr('votNotReadyHtml', {
+      why: escapeHtml(v.why ? trBk(v.why) : tr('votUnknownReason'))
+    });
     setVoterDisabled(true);
   }
 
@@ -3295,15 +3698,16 @@ function bindLogEnRow(){
       exec('sh "' + BIN + '" setcal log_en ' + val, 15000).then(function(r){
         var s = String((r && r.stdout) || '');
         if (r && r.code === 0 && s.indexOf('OK') === 0){
-          toast(val ? 'Đã bật ghi nhật ký' : 'Đã tắt ghi nhật ký', val ? 'ok' : 'hot');
+          toast(val ? tr('toastLogOn') : tr('toastLogOff'), val ? 'ok' : 'hot');
           if (STATE.data) STATE.data.logEn = val;
+          afterSave();
         } else {
-          var err = s || ((r && r.stderr) ? r.stderr : '') || ('code ' + (r ? r.code : '?'));
-          toast('Đổi thất bại: ' + err.trim(), 'err');
+          var err = s || ((r && r.stderr) ? r.stderr : '') || tr('errCode', { code: r ? r.code : '?' });
+          toast(tr('toastSwitchFail', { err: err.trim() }), 'err');
           renderLogEn(STATE.data);
         }
       }).catch(function(e){
-        toast('Đổi thất bại: ' + (e && e.message ? e.message : e), 'err');
+        toast(tr('toastSwitchFail', { err: (e && e.message ? e.message : e) }), 'err');
         renderLogEn(STATE.data);
       });
     });
@@ -3417,8 +3821,8 @@ function renderOc(d){
   //   现在取 voter.target 的第一个名字，取不到就显示「未启用」。
   var _chOne = (d && d.voter && d.voter.target)
     ? String(d.voter.target).split(/\s+/).filter(Boolean)[0] : '';
-  setText('dvChan', _chOne || 'Chưa bật');
-  var modeTxt = oc ? 'Tối đa ' + ocMax : 'Định mức DT ' + (dt > 0 ? dt : cur);
+  setText('dvChan', _chOne || tr('notEnabled'));
+  var modeTxt = oc ? tr('capModeOc', { val: ocMax }) : tr('capModeDt', { val: (dt > 0 ? dt : cur) });
   if ($('capMode')) $('capMode').textContent = modeTxt;
 
   // 第 2 页「实际注入值」
@@ -3455,11 +3859,11 @@ function votRange(key){
     if (cap > 20000) cap = 20000;
     return {
       lo: 1000, hi: cap,
-      low:  'Không được dưới 1000mA (tránh ngắt sạc)',
-      high: 'Không vượt quá ' + cap + 'mA (trần DT thiết bị)'
+      low:  tr('votErrLow'),
+      high: tr('votErrHigh', { cap: cap })
     };
   }
-  return { lo: 0, hi: 1200, low: '', high: 'Không vượt quá 1200 (=120.0°C)' };
+  return { lo: 0, hi: 1200, low: '', high: tr('votErrTempHigh') };
 }
 
 function onVotInput(ev){
@@ -3501,7 +3905,7 @@ function onVotBlur(ev){
   var r = votRange(key);
   if (isNaN(n) || n < r.lo || n > r.hi){
     this.className = 'danger';
-    noticeOnce((n < r.lo && r.low) ? r.low : (r.high || 'Giá trị ngoài phạm vi'));
+    noticeOnce((n < r.lo && r.low) ? r.low : (r.high || tr('errOutOfRange')));
     return;
   }
   this.className = '';
@@ -3528,8 +3932,9 @@ function doSaveVoter(){
   // 统一走 runJobs：一次 setcal 批量写入，N 次 fork 压成 1 次。
   // 失败时 onDone(false) 不会被调用，dirty 状态保留、按钮恢复可点，
   // 用户改完能直接再试（与旧串行版行为一致）。
-  runJobs(jobs, $('btnVotSave'), 'Lưu cài đặt', function(){
-    toast('Đã lưu ' + jobs.length + ' mục điều khiển trực tiếp', 'ok');
+  runJobs(jobs, $('btnVotSave'), tr('btnSaveSettings'), function(ok){
+    if (!ok) return;
+    toast(tr('toastVoterSaved', { n: jobs.length }), 'ok');
     STATE.votDirty = null;
     STATE.votModeDirty = null;
     $('btnVotSave').disabled = true;
@@ -3570,7 +3975,7 @@ var SAFE_DEFAULTS = { safeCap:0 };
 // 现在拼成一条 setcal k1 v1 k2 v2 ... 一次执行，N 次压成 1 次。
 function runJobs(jobs, btn, label, onDone){
   if (!jobs || !jobs.length){ if (onDone) onDone(true); return; }
-  if (btn){ btn.disabled = true; btn.textContent = 'Đang lưu…'; }
+  if (btn){ btn.disabled = true; btn.textContent = tr('btnSaving'); }
 
   var parts = [];
   for (var i = 0; i < jobs.length; i++){
@@ -3583,14 +3988,14 @@ function runJobs(jobs, btn, label, onDone){
     var ok = (r.code === 0) && (out.indexOf('OK') === 0);
     if (btn){ btn.textContent = label; btn.disabled = false; }
     if (!ok){
-      toast((out || '').replace(/^ERR:\s*/, '') || 'Ghi cấu hình thất bại', 'hot');
+      toast((out || '').replace(/^ERR:\s*/, '') || tr('errWriteFail'), 'hot');
       if (onDone) onDone(false);
       return;
     }
     if (onDone) onDone(true);
   }, function(){
     if (btn){ btn.textContent = label; btn.disabled = false; }
-    toast('Lưu thất bại: lỗi giao tiếp với module', 'hot');
+    toast(tr('errSaveCommFail'), 'hot');
     if (onDone) onDone(false);
   });
 }
@@ -3602,6 +4007,8 @@ function runJobs(jobs, btn, label, onDone){
 //   但紧接着的常规轮询会读回守护的旧快照，界面就会"跳回旧值再跳回来"，
 //   用户以为没保存成功。这里在守护跑完一轮后再强制刷新一次，抹平这个抖动。
 function afterSave(){
+  // Invalidate any stale in-flight poll so pre-save cache data cannot overwrite new state
+  STATE.gen = (STATE.gen || 0) + 1;
   // ① 立刻现场直读：配置文件是权威来源，守护快照还没跟上
   STATE.forceLive = true;
   STATE.lastCal = null;
@@ -3634,27 +4041,24 @@ function renderTherm(d){
   var t = d && d.therm;
   var hint = $('thermHint');
   if (!t){
-    if (hint) hint.innerHTML = '<b>Không có dữ liệu kiểm soát nhiệt</b><br>' +
-      'Backend chưa trả về mục therm, hãy kiểm tra lại module.';
+    if (hint) hint.innerHTML = tr('thermMissingHtml');
     return;
   }
   var en = (STATE.thermEnDirty !== null) ? STATE.thermEnDirty : t.en;
   setPillRow('thermEnRow', 'data-te', String(en));
 
   if (hint){
-    var f10h = function(n){ return (n / 10).toFixed(1) + '℃'; };
+    var f10h = function(n){ return (n / 10).toFixed(1) + '°C'; };
     var tb = d ? d.tempBoard : undefined;
     var tc = d ? d.tempBatt : undefined;
     var cur = '';
     if (tb !== undefined && tb !== null && tb !== '' &&
         tc !== undefined && tc !== null && tc !== ''){
-      cur = '<br>Đo thực tế: Bo mạch <b>' + escapeHtml(f10h(tb)) + '</b> · Pin <b>' + escapeHtml(f10h(tc)) + '</b>';
+      cur = tr('thermMeasuredHtml', { tb: escapeHtml(f10h(tb)), tc: escapeHtml(f10h(tc)) });
     }
     hint.innerHTML = (t.en == 1)
-      ? '<b style="color:var(--ok)">Đã bật kiểm soát nhiệt</b>: ưu tiên kênh nóng hơn giữa bo mạch và pin.'
-        + cur
-      : '<b style="color:var(--danger,#e5484d)">⚠ Đang tắt kiểm soát nhiệt</b>: các mốc hạ dòng của module tạm ngưng, '
-        + 'chỉ nên tắt khi có tản nhiệt tốt.' + cur;
+      ? tr('thermOnHtml') + cur
+      : tr('thermOffHtml') + cur;
   }
 
   fillNum('thermStart', 'start', t, THERM_DEFAULTS, STATE.thermDirty);
@@ -3673,12 +4077,11 @@ function renderTherm(d){
     var s = parseInt(g('thermStart'), 10), e = parseInt(g('thermStop'), 10);
     if (isNaN(s)) s = 650;
     if (isNaN(e)) e = 790;
-    var f10 = function(n){ return (n / 10).toFixed(1) + '℃'; };
+    var f10 = function(n){ return (n / 10).toFixed(1) + '°C'; };
     if (t.en != 1){
-      list.innerHTML = '<div style="opacity:.65">Đã tắt kiểm soát nhiệt — các mốc bảo vệ không áp dụng.</div>';
+      list.innerHTML = tr('thermLvlsDisabledHtml');
     } else if (e <= s){
-      list.innerHTML = '<div style="color:var(--danger,#e5484d)">' +
-        'Nhiệt độ dừng can thiệp phải cao hơn nhiệt độ bắt đầu giảm dòng.</div>';
+      list.innerHTML = tr('thermLvlsInvalidHtml');
     } else {
       var d3 = Math.max(1, Math.floor((e - s) / 3));
       var d4 = Math.max(1, Math.floor((e - s) / 4));
@@ -3686,19 +4089,18 @@ function renderTherm(d){
       var tcw = (t.tcWarn !== undefined) ? t.tcWarn : 405;
       var tcr = (t.tcRelease !== undefined) ? t.tcRelease : 430;
       list.innerHTML =
-        '<div>Bình thường → dưới ' + f10(s) + '</div>' +
-        '<div>Cảnh báo → từ ' + f10(s) + ' (lùi 1 bậc SOC)</div>' +
-        '<div>Giảm mức A → ' + f10(s + d3) + '</div>' +
-        '<div>Giảm mức B → ' + f10(s + 2 * d3) + '</div>' +
-        '<div>Trả hệ thống → ≥ ' + f10(e) + ' (ngừng tiêm dòng)</div>' +
-        '<div>Hồi phục → ≤ ' + f10(Math.max(0, s - 50)) + ' và duy trì vài giây</div>' +
+        '<div>' + escapeHtml(tr('thermLvlNormal', { t: f10(s) })) + '</div>' +
+        '<div>' + escapeHtml(tr('thermLvlWarn', { t: f10(s) })) + '</div>' +
+        '<div>' + escapeHtml(tr('thermLvlStepA', { t: f10(s + d3) })) + '</div>' +
+        '<div>' + escapeHtml(tr('thermLvlStepB', { t: f10(s + 2 * d3) })) + '</div>' +
+        '<div>' + escapeHtml(tr('thermLvlRelease', { t: f10(e) })) + '</div>' +
+        '<div>' + escapeHtml(tr('thermLvlRecover', { t: f10(Math.max(0, s - 50)) })) + '</div>' +
         '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--card-3)">' +
-          '<span style="opacity:.75">Nhiệt độ pin (cố định): ' +
-          'Cảnh báo ' + f10(tcw) + ' / Dừng ' + f10(tcr) + '</span></div>' +
+          '<span style="opacity:.75">' + escapeHtml(tr('thermLvlBattFixed', { w: f10(tcw), r: f10(tcr) })) + '</span></div>' +
         '<div style="opacity:.65;margin-top:4px;font-size:11.5px">' +
-          'Các nấc giảm nhiệt chia đều: T1=' + f10(s) +
-          ' T2=' + f10(s + d4) + ' T3=' + f10(s + 2 * d4) +
-          ' T4=' + f10(s + 3 * d4) + ' T5=' + f10(e) + '</div>';
+          escapeHtml(tr('thermLvlSteps', {
+            t1: f10(s), t2: f10(s + d4), t3: f10(s + 2 * d4), t4: f10(s + 3 * d4), t5: f10(e)
+          })) + '</div>';
     }
   }
 }
@@ -3710,30 +4112,29 @@ function renderSafe(d){
   // v3562: 防掉档已整体移除，这里只剩「静态封顶」。
   //   safeEnRow 那个 DOM 节点已从页面删除，不能再 setPillRow 它。
   if (!sc){
-    if (hint) hint.innerHTML = '<b>Chưa nhận được dữ liệu trần tĩnh</b><br>' +
-      'Hãy kiểm tra phiên bản module và khởi động lại máy.';
+    if (hint) hint.innerHTML = tr('safeMissingHtml');
     return;
   }
 
   var dev = (d && d.dev) || {};
   if (hint){
     var devTxt = dev.class === 'qcom'
-      ? 'Máy dùng chip Snapdragon: module <b>tiêm trực tiếp qua kênh DCHG_FCC</b>.'
+      ? tr('safeDevQcomHtml')
       : dev.class === 'mtk'
-        ? 'Máy dùng chip MediaTek: module <b>gửi yêu cầu dòng tới hệ thống</b>.'
-        : 'Chưa nhận diện nền tảng: ';
-    hint.innerHTML = devTxt + '<br>' +
-      'Mục này chỉ đặt <b>trần dòng cứng</b>, bình thường nên để 0.';
+        ? tr('safeDevMtkHtml')
+        : tr('safeDevUnknownHtml');
+    hint.innerHTML = devTxt + '<br>' + tr('safeHintFootHtml');
   }
 
   fillNum('safeCap', 'cap', sc, SAFE_DEFAULTS, STATE.safeDirty);
 
   var stat = $('safeStat');
   if (stat){
-    stat.innerHTML = 'Trần tĩnh: ' +
-      ((sc.cap > 0) ? ('<b>' + escapeHtml(sc.cap) + ' mA</b>') : '<b>Tắt</b>') +
-      ' · Nền tảng: <b>' + escapeHtml(DEV_FRIENDLY[dev.class] || '—') + '</b>' +
-      (dev.model ? '（' + escapeHtml(dev.model) + '）' : '');
+    stat.innerHTML = tr('safeStatHtml', {
+      cap: (sc.cap > 0) ? ('<b>' + escapeHtml(sc.cap) + ' mA</b>') : ('<b>' + escapeHtml(tr('pillOff')) + '</b>'),
+      plat: escapeHtml(DEV_FRIENDLY[dev.class] || '—'),
+      model: dev.model ? (' (' + escapeHtml(dev.model) + ')') : ''
+    });
   }
 }
 
@@ -3781,21 +4182,20 @@ function paintSocStop(v, b){
   var curTxt = '';
   if (soc !== null && soc !== '' && !isNaN(parseInt(soc, 10))){
     var s = parseInt(soc, 10);
-    curTxt = ' · Pin hiện tại <b>' + s + '%</b>' +
-      (s >= v
-        ? ' (<span style="color:var(--warn,#d97706)">Đã đạt mốc dừng, module đang nhường hệ thống</span>)'
-        : ' (còn ' + (v - s) + '% tới mốc dừng)');
+    curTxt = (s >= v)
+      ? tr('socStopCurReachedHtml', { soc: s })
+      : tr('socStopCurRemainHtml', { soc: s, rem: (v - s) });
   }
 
   var body;
   if (v >= 100){
-    body = '<b>Can thiệp tới đầy pin (100%)</b>: không giới hạn theo % pin, khi gần đầy hệ thống vẫn tự hạ áp CV bảo vệ cell pin.';
+    body = tr('socStopBody100Html');
   } else if (v >= 95){
-    body = 'Dừng gần đầy pin: sau <b>' + v + '%</b> sẽ trả về hệ thống để hạ dòng CV nhẹ nhàng.';
+    body = tr('socStopBody95Html', { v: v });
   } else if (v <= 50){
-    body = '<span style="color:var(--warn,#d97706)">Hơi thấp</span>: dừng từ <b>' + v + '%</b>, chỉ tăng tốc ở mức pin thấp. Kéo cao hơn (85–90%) nếu muốn sạc nhanh hơn.';
+    body = tr('socStopBodyLowHtml', { v: v });
   } else {
-    body = 'Khi pin đạt <b>' + v + '%</b>, module ngừng tiêm dòng và trả quyền để OriginOS hạ dòng cuối chu kỳ mượt mà.';
+    body = tr('socStopBodyNormalHtml', { v: v });
   }
   hint.innerHTML = body + curTxt;
 }
@@ -3845,7 +4245,7 @@ function onThermBlur(ev){
   var n = parseInt(cleaned, 10);
   if (isNaN(n) || n < 300 || n > 1000){
     this.className = 'danger';
-    noticeOnce('Nhiệt độ phải trong khoảng 30.0~100.0°C (nhập 300~1000)');
+    noticeOnce(tr('errThermRange'));
     return;
   }
   this.className = '';
@@ -3890,7 +4290,7 @@ function onSafeBlur(ev){
   if (!(_capHiS > 0)) _capHiS = 14100;
   if (isNaN(n) || n < 0 || n > _capHiS){
     this.className = 'danger';
-    noticeOnce('Trần tĩnh phải trong khoảng 0~' + _capHiS + ' mA (0 = không giới hạn)');
+    noticeOnce(tr('errSafeRange', { cap: _capHiS }));
     return;
   }
   this.className = '';
@@ -3924,13 +4324,12 @@ function selfProtectWarn(jobs){
     }
   }
   if (en === 0){
-    msgs.push('· Kiểm soát nhiệt [TẮT]: module sẽ không tự giảm dòng theo nhiệt độ. ' +
-              'Khi quá nóng, kernel sẽ tự cắt cứng ở 80°C (công suất giảm đột ngột).');
+    msgs.push(tr('warnThermOff'));
   } else {
     if (s !== null && s >= 750)
-      msgs.push('· Nhiệt bắt đầu giảm dòng ' + (s / 10).toFixed(1) + '°C quá sát ngưỡng cắt cứng 80°C của kernel.');
+      msgs.push(tr('warnThermStartHigh', { t: (s / 10).toFixed(1) }));
     if (e !== null && e >= 900)
-      msgs.push('· Nhiệt dừng can thiệp ' + (e / 10).toFixed(1) + '°C rất cao, gần như chỉ còn dựa vào ngưỡng cắt cứng của kernel.');
+      msgs.push(tr('warnThermStopHigh', { t: (e / 10).toFixed(1) }));
   }
   return msgs;
 }
@@ -3941,9 +4340,9 @@ function doSaveSafe(){
   //   v3562：防掉档开关已移除，不再提交 safe_en。
   var jobs = [];
   if (STATE.safeDirty && STATE.safeDirty.safeCap !== undefined)
-    jobs.push(['safe_cap', STATE.safeDirty.safeCap, 'Trần dòng tĩnh']);
+    jobs.push(['safe_cap', STATE.safeDirty.safeCap, tr('secSafeCap')]);
   if (STATE.thermEnDirty !== null)
-    jobs.push(['therm_en', STATE.thermEnDirty, 'Kiểm soát nhiệt']);
+    jobs.push(['therm_en', STATE.thermEnDirty, tr('thermEnTitle')]);
   if (STATE.thermDirty){
     for (var k in THERM_SEG){
       if (STATE.thermDirty[k] !== undefined && THERM_SEG.hasOwnProperty(k))
@@ -3952,12 +4351,13 @@ function doSaveSafe(){
   }
   // ★ v3536：停止介入电量
   if (STATE.socStopDirty !== null)
-    jobs.push([SOC_STOP_SEG, STATE.socStopDirty, 'Mức pin dừng can thiệp']);
+    jobs.push([SOC_STOP_SEG, STATE.socStopDirty, tr('socStopTitle')]);
   if (!jobs.length) return;
 
   var doIt = function(){
-    runJobs(jobs, $('btnSafeSave'), 'Lưu cài đặt', function(){
-      toast('Đã lưu ' + jobs.length + ' mục', 'ok');
+    runJobs(jobs, $('btnSafeSave'), tr('btnSaveSettings'), function(ok){
+      if (!ok) return;
+      toast(tr('toastSafeSaved', { n: jobs.length }), 'ok');
       STATE.safeDirty = null;
       STATE.safeEnDirty = null;
       STATE.thermDirty = null;
@@ -3971,9 +4371,8 @@ function doSaveSafe(){
   // 有关键项被削弱时，先弹一次确认（可取消，取消只是不保存，不改任何配置）
   var w = selfProtectWarn(jobs);
   if (w.length){
-    askConfirm('Bạn sắp lưu cài đặt bảo vệ sau:\n\n' + w.join('\n') +
-      '\n\nHãy chắc chắn bạn hiểu rõ tác động nhiệt. Tiếp tục lưu?',
-      doIt, { ok: 'Tiếp tục lưu', cancel: 'Quay lại', danger: true });
+    askConfirm(tr('confirmProtectMsg', { list: w.join('\n') }),
+      doIt, { ok: tr('btnContinueSave'), cancel: tr('btnBack'), danger: true });
   } else {
     doIt();
   }
@@ -3981,21 +4380,16 @@ function doSaveSafe(){
 
 // ---- 一键恢复原厂（全机型）----
 function doRestore(){
-  askConfirm('Khôi phục sạc mặc định?\n\nSẽ thực hiện:\n' +
-    '· Dừng daemon và chuyển về chế độ Mặc định (không tự chạy lại sau reboot)\n' +
-    '· Trả toàn bộ quyền điều khiển dòng sạc về hệ thống\n' +
-    '· Đặt lại node fchg_fcc_ma và gỡ force_active của DCHG_FCC\n\n' +
-    'Không xóa tệp cấu hình, không gỡ module.\n' +
-    'Nếu chỉ muốn dừng tạm thời -> dùng nút "Tạm dừng tăng tốc" ở trên.',
+  askConfirm(tr('confirmRestoreMsg'),
     function(){
       var btn = $('btnRestore');
-      btn.disabled = true; btn.textContent = 'Đang khôi phục…';
+      btn.disabled = true; btn.textContent = tr('btnRestoring');
       // ★ v3533：恢复原厂这条路径比切档更重（多了一步还原动作与
       //   最多 10 秒的等守护退出循环），实测 6~10 秒。默认 6 秒超时必然踩线，
       //   所以放大到 30 秒（10 秒等待 + 还原 + 余量）。
       exec("sh " + BIN + " restore", 30000).then(function(r){
         var out = (r.stdout || '').trim();
-        btn.disabled = false; btn.textContent = 'Khôi phục mặc định 1 chạm';
+        btn.disabled = false; btn.textContent = tr('btnRestore');
         // ★ v3533：超时也按成功处理，理由同 doSwitchProfile ——
         //   脚本侧多半已经执行完，只是回调没等到。此时报失败会误导用户重试。
         var timedOut = (r.code !== 0) && /timeout/i.test(out + ' ' + (r.stderr || ''));
@@ -4010,18 +4404,18 @@ function doRestore(){
             STATE.data.running = false;
             STATE.data.paused = false;
             STATE.data.intervening = false;
-            STATE.data.whyInactive = 'Chế độ Mặc định: module đã dừng can thiệp và trả quyền về hệ thống.';
+            STATE.data.whyInactive = tr('whyDefaultMode');
           }
-          toast(timedOut ? 'Đã khôi phục mặc định (phản hồi chậm)' : 'Đã khôi phục mặc định', 'ok');
+          toast(timedOut ? tr('toastRestoredSlow') : tr('toastRestored'), 'ok');
           afterSave();
         } else {
-          toast('Khôi phục thất bại: ' + ((r.stderr || out || '').trim() || ('mã ' + r.code)), 'hot');
+          toast(tr('toastRestoreFail', { err: ((r.stderr || out || '').trim() || tr('errCode', { code: r.code })) }), 'hot');
         }
       }, function(){
-        btn.disabled = false; btn.textContent = 'Khôi phục mặc định 1 chạm';
-        toast('Khôi phục thất bại: lỗi giao tiếp module', 'hot');
+        btn.disabled = false; btn.textContent = tr('btnRestore');
+        toast(tr('toastRestoreCommFail'), 'hot');
       });
-    }, { ok: 'Xác nhận', cancel: 'Hủy', danger: true });
+    }, { ok: tr('btnConfirm'), cancel: tr('btnCancel'), danger: true });
 }
 
 // ============================================================
@@ -4046,16 +4440,197 @@ function doRestore(){
 //    · 采样窗口 10 秒，按钮期间禁止重复点击，避免叠加。
 //    · 判读结果分三档：正常 / 需要留意 / 异常，异常时明确提示去找开发者。
 // ============================================================
+function renderHealthReport(D, silent){
+  var out = $('healthOut');
+  if (!out || !D) return;
+
+  var verdict = D.verdict || 'ok';
+  var reason  = D.reason ? trBk(D.reason) : '';
+  var dCpu = parseInt(D.cpu_daemon_x10000, 10);
+  var wCpu = parseInt(D.cpu_watchdog_x10000, 10);
+  var tCpu = parseInt(D.cpu_total_x10000, 10);
+  var win  = parseInt(D.cpu_window_ms, 10) || 0;
+  var beatAge = parseInt(D.heartbeat_age, 10);
+
+  function pct(v){
+    if (isNaN(v) || v < 0 || v > 1000000) return '—';
+    return (v / 10000).toFixed(3) + '%';
+  }
+
+  var color = 'var(--ok,#16a34a)';
+  var icon = '✔';
+  var title = tr('healthOk');
+  if (verdict === 'warn'){
+    color = '#d97706'; icon = '⚠'; title = tr('healthWarn');
+  } else if (verdict === 'fail'){
+    color = 'var(--hot,#dc2626)'; icon = '✕'; title = tr('healthFailTitle');
+  }
+
+  var rows = [];
+  function row(k, v, bad){
+    rows.push('<div style="display:flex;justify-content:space-between;gap:10px;' +
+      'padding:5px 0;border-bottom:1px solid var(--card-3,rgba(127,127,127,.15))">' +
+      '<span style="color:var(--dim);font-size:12px">' + escapeHtml(k) + '</span>' +
+      '<span style="font-size:12px;font-weight:600;' +
+      (bad ? 'color:var(--hot,#dc2626)' : '') + '">' + escapeHtml(v) + '</span></div>');
+  }
+
+  var dLife  = parseInt(D.cpu_daemon_life_x10000, 10);
+  var wLife  = parseInt(D.cpu_watchdog_life_x10000, 10);
+  var dChild = parseInt(D.cpu_daemon_child_x10000, 10);
+  var wChild = parseInt(D.cpu_watchdog_child_x10000, 10);
+
+  function pctSelf(v){
+    if (isNaN(v) || v < 0 || v > 1000000) return '—';
+    return (v / 10000).toFixed(3) + '%';
+  }
+  function pctHist(v){
+    if (isNaN(v) || v < 0) return '—';
+    var p = v / 10000;
+    if (p < 0.001) return '≈0%';
+    return p.toFixed(3) + '%';
+  }
+
+  var dLifeOk = (D.cpu_daemon_life_valid === '1');
+  var wLifeOk = (D.cpu_watchdog_life_valid === '1');
+  var selfTotal = ((!isNaN(dLife) && dLife >= 0) ? dLife : 0) +
+                  ((!isNaN(wLife) && wLife >= 0) ? wLife : 0);
+  var selfKnown = (dLifeOk || wLifeOk);
+  var selfBad = selfKnown && selfTotal > 20000;
+  var dRun = parseInt(D.daemon_runsec, 10) || 0;
+  var wRun = parseInt(D.watchdog_runsec, 10) || 0;
+  function runTxt(s){
+    if (!s) return '';
+    if (s < 60) return tr('healthRunSec', { n: s });
+    if (s < 3600) return tr('healthRunMin', { n: Math.floor(s / 60) });
+    return tr('healthRunHour', { n: (s / 3600).toFixed(1) });
+  }
+
+  rows.push('<div style="display:flex;justify-content:space-between;align-items:baseline;' +
+    'gap:10px;padding:8px 0;border-bottom:1px solid var(--card-3,rgba(127,127,127,.15))">' +
+    '<span style="color:var(--dim);font-size:12px">' + escapeHtml(tr('healthSelfCpu')) + '</span>' +
+    '<span style="font-size:17px;font-weight:700;' +
+    (!selfKnown ? 'color:var(--dim)'
+      : (selfBad ? 'color:var(--hot,#dc2626)' : 'color:var(--ok,#16a34a)')) + '">' +
+    (selfKnown ? pctSelf(selfTotal) : '—') + '</span></div>');
+
+  rows.push('<div style="font-size:11px;color:var(--dim);margin:2px 0 8px;line-height:1.5">' +
+    escapeHtml(selfKnown ? tr('healthSelfCpuDescOk') : tr('healthSelfCpuDescNoSample')) +
+    '</div>');
+
+  row(tr('healthDaemonSub'),
+      (dLifeOk ? pctSelf(dLife) : tr('healthNoSample')) + runTxt(dRun),
+      (dLifeOk && dLife > 20000));
+  row(tr('healthWatchdogSub'),
+      (wLifeOk ? pctSelf(wLife) : tr('healthNoSample')) + runTxt(wRun),
+      (wLifeOk && wLife > 10000));
+
+  if ((!isNaN(dChild) && dChild > 0) || (!isNaN(wChild) && wChild > 0)){
+    var childTotal = ((!isNaN(dChild) && dChild >= 0) ? dChild : 0) +
+                     ((!isNaN(wChild) && wChild >= 0) ? wChild : 0);
+    row(tr('healthChildDiag'), pctHist(childTotal));
+    rows.push('<div style="font-size:11px;color:var(--dim);margin:2px 0 8px;line-height:1.5">' +
+      tr('healthChildDiagDescHtml') + '</div>');
+  }
+
+  var dJif = parseInt(D.cpu_daemon_jiffies, 10);
+  var wJif = parseInt(D.cpu_watchdog_jiffies, 10);
+  function act(v){
+    if (isNaN(v) || v < 0) return '—';
+    return v === 0 ? tr('healthInactive') : tr('healthTicks', { n: v });
+  }
+  var instantActive = (D.cpu_instant_active === '1');
+  row(tr('healthInstantCpu'), instantActive ? pct(tCpu) : tr('healthWindowSleep'));
+  row(tr('healthDaemonSub'), (isNaN(dJif) || dJif < 0) ? '—'
+      : (dJif === 0 ? tr('healthSleeping') : pct(dCpu)));
+  row(tr('healthWatchdogSub'), (isNaN(wJif) || wJif < 0) ? '—'
+      : (wJif === 0 ? tr('healthSleeping') : pct(wCpu)));
+  row(tr('healthWindowTicks'), act(dJif) + ' / ' + act(wJif));
+  row(tr('healthWindowDur'), win > 0 ? tr('healthSecVal', { n: (win / 1000).toFixed(1) }) : '—');
+
+  if (!instantActive && selfKnown){
+    rows.push('<div style="font-size:11px;color:var(--dim);margin:6px 0 2px;line-height:1.5">' +
+      escapeHtml(tr('healthSleepNote')) + '</div>');
+  }
+
+  row(tr('healthDaemon'),
+      D.daemon_alive === '1' ? tr('healthRunningPid', { pid: D.daemon_pid || '?' }) : tr('healthStopped'),
+      D.daemon_alive !== '1');
+  row(tr('healthWatchdog'),
+      D.watchdog_alive === '1' ? tr('healthRunningPid', { pid: D.watchdog_pid || '?' }) : tr('healthStopped'),
+      D.watchdog_alive !== '1');
+  row(tr('healthHeartbeat'),
+      (isNaN(beatAge) || beatAge < 0) ? tr('healthNone') :
+        (beatAge <= 60 ? tr('healthSecAgoOk', { n: beatAge }) : tr('healthSecAgo', { n: beatAge })),
+      (!isNaN(beatAge) && beatAge > 120));
+
+  var online = (D.usb_online === '1');
+  var onlineTxt = (D.usb_online === '1') ? tr('healthPlugged')
+                : (D.usb_online === '0') ? tr('healthUnplugged') : '—';
+  row(tr('healthCharger'), onlineTxt);
+  row(tr('healthBatStatus'), (D.bat_status && D.bat_status !== '—' && D.bat_status !== '?')
+      ? trBk(D.bat_status) : '—');
+  var socN = parseInt(D.soc, 10);
+  row(tr('healthSoc'), (isNaN(socN) || socN < 0) ? '—' : (socN + '%'));
+  var gname = {'1':tr('modeFast'),'2':tr('modeMild'),'3':tr('modeDefault')}[D.active] || D.active;
+  row(tr('healthCurMode'), gname || '—');
+
+  var faKey = null;
+  for (var k in D){
+    if (/^vot_.*_fa$/.test(k)){ faKey = k; break; }
+  }
+  if (faKey){
+    var tgt = faKey.slice(4, -3);
+    var fa = D[faKey];
+    var faTxt = (fa === '0' || fa === '1') ? fa : '—';
+    var stuck = (!online && fa === '1');
+    row(tr('healthChannel', { tgt: tgt }), 'force_active=' + faTxt, stuck);
+    if (stuck){
+      rows.push('<div style="font-size:11.5px;color:#d97706;margin-top:6px;line-height:1.5">' +
+        escapeHtml(tr('healthStuckWarn')) + '</div>');
+    }
+  }
+
+  var logBytes = parseInt(D.log_bytes, 10);
+  row(tr('healthLogSize'), (isNaN(logBytes) || logBytes < 0) ? '—'
+      : ((logBytes / 1024).toFixed(0) + ' KB'));
+  row(tr('healthVersion'), D.version || '—');
+
+  var html = '';
+  html += '<div style="border:1px solid ' + color + '33;border-radius:12px;' +
+    'padding:12px;background:' + color + '0d">';
+  html += '<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">' +
+    '<span style="font-size:15px;color:' + color + '">' + icon + '</span>' +
+    '<span style="font-size:14px;font-weight:700;color:' + color + '">' + escapeHtml(title) + '</span>' +
+    '</div>';
+  if (reason){
+    html += '<div style="font-size:12px;color:' + color + ';margin-bottom:8px;line-height:1.5">' +
+      escapeHtml(reason) + '</div>';
+  }
+  html += rows.join('');
+  if (verdict !== 'ok'){
+    html += '<div style="font-size:11.5px;color:var(--dim);margin-top:10px;' +
+      'line-height:1.6;padding-top:8px;border-top:1px dashed var(--card-3,rgba(127,127,127,.25))">' +
+      tr('healthNonOkFootHtml') + '</div>';
+  }
+  html += '</div>';
+
+  out.innerHTML = html;
+  if (!silent){
+    toast(icon + ' ' + title, verdict === 'ok' ? 'ok' : (verdict === 'fail' ? 'hot' : 'warn'));
+  }
+}
+
 function doHealth(){
   var btn = $('btnHealth');
   var out = $('healthOut');
   if (!btn) return;
 
   btn.disabled = true;
-  btn.textContent = 'Đang đo… (~12 giây)';
+  btn.textContent = tr('btnHealthRunning');
   if (out){
     out.innerHTML = '<div style="font-size:12px;color:var(--dim);line-height:1.5">' +
-      'Đang lấy mẫu 10 giây để đo mức tiêu thụ CPU thực tế của daemon và watchdog…</div>';
+      escapeHtml(tr('healthSampling')) + '</div>';
   }
 
   // 找 boost 脚本路径（与 logdump 用同一套候选）
@@ -4066,7 +4641,7 @@ function doHealth(){
 
   function tryAt(i){
     if (i >= CANDIDATES.length){
-      finish('Không tìm thấy kịch bản module, hãy kiểm tra module đã được bật.', true);
+      finish(tr('healthNoScript'), true);
       return;
     }
     var p = CANDIDATES[i];
@@ -4076,249 +4651,41 @@ function doHealth(){
       exec('sh ' + p + ' health', 25000).then(function(r2){
         render(r2);
       }, function(){
-        finish('Hết thời gian chờ phản hồi từ module', true);
+        finish(tr('healthTimeout'), true);
       });
     }, function(){ tryAt(i + 1); });
   }
 
   function finish(msg, bad){
     btn.disabled = false;
-    btn.textContent = 'Kiểm tra sức khỏe & CPU';
+    btn.textContent = tr('btnHealth');
     if (out){
       out.innerHTML = '<div style="font-size:13px;color:' +
         (bad ? 'var(--hot,#dc2626)' : 'var(--ok,#16a34a)') +
-        ';line-height:1.6">' + msg + '</div>';
+        ';line-height:1.6">' + escapeHtml(msg) + '</div>';
     }
     toast(msg, bad ? 'hot' : 'ok');
   }
 
   function render(r){
     btn.disabled = false;
-    btn.textContent = 'Kiểm tra sức khỏe & CPU';
+    btn.textContent = tr('btnHealth');
 
     var s = (r.stdout || '').trim();
     if (s.indexOf('HEALTH_BEGIN') < 0){
-      var msg = (r.stderr || s || 'Không có dữ liệu').slice(0, 400);
-      finish('Kiểm tra thất bại: ' + msg, true);
+      var msg = (r.stderr || s || tr('healthNoData')).slice(0, 400);
+      finish(tr('healthFail', { msg: msg }), true);
       return;
     }
 
-    // 解析 KEY=VALUE
     var D = {};
     s.split(/\r?\n/).forEach(function(line){
       var m = line.match(/^([a-z0-9_]+)=(.*)$/i);
       if (m) D[m[1]] = m[2];
     });
 
-    var verdict = D.verdict || 'ok';
-    var reason  = D.reason  || '';
-    var dCpu = parseInt(D.cpu_daemon_x10000, 10);
-    var wCpu = parseInt(D.cpu_watchdog_x10000, 10);
-    var tCpu = parseInt(D.cpu_total_x10000, 10);
-    var win  = parseInt(D.cpu_window_ms, 10) || 0;
-    var beatAge = parseInt(D.heartbeat_age, 10);
-
-    function pct(v){
-      if (isNaN(v) || v < 0 || v > 1000000) return '—';
-      return (v / 10000).toFixed(3) + '%';
-    }
-
-    // 颜色
-    var color = 'var(--ok,#16a34a)';
-    var icon = '✔';
-    var title = 'Hoạt động bình thường';
-    if (verdict === 'warn'){
-      color = '#d97706'; icon = '⚠'; title = 'Cần lưu ý';
-    } else if (verdict === 'fail'){
-      color = 'var(--hot,#dc2626)'; icon = '✕'; title = 'Phát hiện bất thường';
-    }
-
-    var rows = [];
-    function row(k, v, bad){
-      rows.push('<div style="display:flex;justify-content:space-between;gap:10px;' +
-        'padding:5px 0;border-bottom:1px solid var(--card-3,rgba(127,127,127,.15))">' +
-        '<span style="color:var(--dim);font-size:12px">' + k + '</span>' +
-        '<span style="font-size:12px;font-weight:600;' +
-        (bad ? 'color:var(--hot,#dc2626)' : '') + '">' + v + '</span></div>');
-    }
-
-    // ---- 占用：全部换算成同一种口径（百分比），无效值一律显示「—」 ----
-    //
-    //   ★ v3578 重做，删掉三类「不合理 / 无效」数据：
-    //
-    //   【1. 单位不统一（最严重）】
-    //     后端三路数据原来是三套单位：瞬时值是百分比×100（且少乘 100，
-    //     真实 2.66% 显示成 0.027%）、生命周期是百分比×1000，字段名却
-    //     都叫 x10000。同屏三个数字量纲不同，怎么算都不讲理，而且
-    //     阈值告警永远不触发。现在后端统一输出百分比×10000，这里 /10000。
-    //
-    //   【2. 假零】
-    //     守护 20 秒才醒一次，10 秒采样窗口可能整段落在睡眠期。
-    //     原来会画出一个 0.000%，看起来像"不耗电"，其实是"没干活"。
-    //     后端现在给 cpu_instant_active，窗口内无增量时显示「本窗口无活动」。
-    //
-    //   【3. 刚启动的虚高平均】
-    //     进程刚起时启动开销摊在极小的分母上，算出来的"平均占用"没有
-    //     参考价值（可能 5%~20%）。后端给 *_life_valid，无效时显示
-    //     「样本不足」，绝不画数字。
-    var dLife  = parseInt(D.cpu_daemon_life_x10000, 10);
-    var wLife  = parseInt(D.cpu_watchdog_life_x10000, 10);
-    var dChild = parseInt(D.cpu_daemon_child_x10000, 10);
-    var wChild = parseInt(D.cpu_watchdog_child_x10000, 10);
-
-    // 统一口径：后端输出百分比 × 10000
-    function pctSelf(v){
-      if (isNaN(v) || v < 0 || v > 1000000) return '—';
-      return (v / 10000).toFixed(3) + '%';
-    }
-    // 子进程累计（历史流水，只增不减，仅作诊断）
-    function pctHist(v){
-      if (isNaN(v) || v < 0) return '—';
-      var p = v / 10000;
-      if (p < 0.001) return '≈0%';
-      return p.toFixed(3) + '%';
-    }
-
-    var dLifeOk = (D.cpu_daemon_life_valid === '1');
-    var wLifeOk = (D.cpu_watchdog_life_valid === '1');
-    var selfTotal = ((!isNaN(dLife) && dLife >= 0) ? dLife : 0) +
-                    ((!isNaN(wLife) && wLife >= 0) ? wLife : 0);
-    var selfKnown = (dLifeOk || wLifeOk);
-    var selfBad = selfKnown && selfTotal > 20000;   // >2.00%，与后端 warn 同阈值
-    var dRun = parseInt(D.daemon_runsec, 10) || 0;
-    var wRun = parseInt(D.watchdog_runsec, 10) || 0;
-    function runTxt(s){
-      if (!s) return '';
-      if (s < 60) return ' · Chạy ' + s + ' giây';
-      if (s < 3600) return ' · Chạy ' + Math.floor(s / 60) + ' phút';
-      return ' · Chạy ' + (s / 3600).toFixed(1) + ' giờ';
-    }
-
-    // 主指标：模块自身占用（大字）
-    rows.push('<div style="display:flex;justify-content:space-between;align-items:baseline;' +
-      'gap:10px;padding:8px 0;border-bottom:1px solid var(--card-3,rgba(127,127,127,.15))">' +
-      '<span style="color:var(--dim);font-size:12px">CPU riêng của module</span>' +
-      '<span style="font-size:17px;font-weight:700;' +
-      (!selfKnown ? 'color:var(--dim)'
-        : (selfBad ? 'color:var(--hot,#dc2626)' : 'color:var(--ok,#16a34a)')) + '">' +
-      (selfKnown ? pctSelf(selfTotal) : '—') + '</span></div>');
-
-    rows.push('<div style="font-size:11px;color:var(--dim);margin:2px 0 8px;line-height:1.5">' +
-      (selfKnown
-        ? 'CPU riêng = tổng CPU tiến trình module dùng chia thời gian chạy, ổn định theo thời gian.'
-        : 'Daemon chạy chưa đủ 2 phút, chưa đủ mẫu để tính trung bình.') +
-      '</div>');
-
-    row('  · Daemon',
-        (dLifeOk ? pctSelf(dLife) : 'Chưa đủ mẫu') + runTxt(dRun),
-        (dLifeOk && dLife > 20000));
-    row('  · Watchdog',
-        (wLifeOk ? pctSelf(wLife) : 'Chưa đủ mẫu') + runTxt(wRun),
-        (wLifeOk && wLife > 10000));
-
-    // 子进程历史累计：只作诊断，已从「占用」语义里剥离
-    if ((!isNaN(dChild) && dChild > 0) || (!isNaN(wChild) && wChild > 0)){
-      var childTotal = ((!isNaN(dChild) && dChild >= 0) ? dChild : 0) +
-                       ((!isNaN(wChild) && wChild >= 0) ? wChild : 0);
-      row('Chẩn đoán · Tổng tiến trình con tích lũy', pctHist(childTotal));
-      rows.push('<div style="font-size:11px;color:var(--dim);margin:2px 0 8px;line-height:1.5">' +
-        'Chỉ số này cộng dồn toàn bộ tiến trình con tạm thời (sleep/cat/awk) từ lúc khởi động, ' +
-        '<b>không phải tải CPU tức thời</b>. Tăng dần theo thời gian chạy là hoàn toàn bình thường.' +
-        '</div>');
-    }
-
-    // 瞬时值（辅助）—— 窗口内没有 jiffies 增量时不画 0
-    var dJif = parseInt(D.cpu_daemon_jiffies, 10);
-    var wJif = parseInt(D.cpu_watchdog_jiffies, 10);
-    function act(v){
-      if (isNaN(v) || v < 0) return '—';
-      return v === 0 ? 'Không hoạt động' : (v + ' tick');
-    }
-    var instantActive = (D.cpu_instant_active === '1');
-    row('CPU tức thời hiện tại', instantActive ? pct(tCpu) : 'Ngủ trong cửa sổ đo');
-    // 逐进程：窗口内 0 tick 就写「无活动」，不再画一个会被误读的 0.000%
-    row('  · Daemon', (isNaN(dJif) || dJif < 0) ? '—'
-        : (dJif === 0 ? 'Đang ngủ' : pct(dCpu)));
-    row('  · Watchdog', (isNaN(wJif) || wJif < 0) ? '—'
-        : (wJif === 0 ? 'Đang ngủ' : pct(wCpu)));
-    row('  · Tick trong cửa sổ đo', act(dJif) + ' / ' + act(wJif));
-    row('Thời lượng lấy mẫu', win > 0 ? ((win / 1000).toFixed(1) + ' giây') : '—');
-
-    if (!instantActive && selfKnown){
-      rows.push('<div style="font-size:11px;color:var(--dim);margin:6px 0 2px;line-height:1.5">' +
-        '"Ngủ trong cửa sổ đo" là bình thường vì khi không sạc daemon ngủ sâu tiết kiệm pin. ' +
-        'Hãy xem mục "CPU riêng của module" phía trên.</div>');
-    }
-
-    // 进程
-    row('Daemon',
-        D.daemon_alive === '1' ? ('Đang chạy · PID ' + (D.daemon_pid || '?')) : 'Đã dừng',
-        D.daemon_alive !== '1');
-    row('Watchdog',
-        D.watchdog_alive === '1' ? ('Đang chạy · PID ' + (D.watchdog_pid || '?')) : 'Đã dừng',
-        D.watchdog_alive !== '1');
-    row('Nhịp tim',
-        (isNaN(beatAge) || beatAge < 0) ? 'Chưa có' :
-          (beatAge <= 60 ? (beatAge + ' giây trước ✔') : (beatAge + ' giây trước')),
-        (!isNaN(beatAge) && beatAge > 120));
-
-    // 状态（读不到的项一律「—」，不猜、不画 -1）
-    var online = (D.usb_online === '1');
-    var onlineTxt = (D.usb_online === '1') ? 'Đang cắm'
-                  : (D.usb_online === '0') ? 'Chưa cắm' : '—';
-    row('Bộ sạc', onlineTxt);
-    row('Trạng thái pin', (D.bat_status && D.bat_status !== '—' && D.bat_status !== '?')
-        ? D.bat_status : '—');
-    var socN = parseInt(D.soc, 10);
-    row('Mức pin', (isNaN(socN) || socN < 0) ? '—' : (socN + '%'));
-    var gname = {'1':'Mạnh','2':'Dịu','3':'Mặc định'}[D.active] || D.active;
-    row('Chế độ hiện tại', gname || '—');
-
-    // 判决层
-    var faKey = null;
-    for (var k in D){
-      if (/^vot_.*_fa$/.test(k)){ faKey = k; break; }
-    }
-    if (faKey){
-      var tgt = faKey.slice(4, -3);
-      var fa = D[faKey];
-      var faTxt = (fa === '0' || fa === '1') ? fa : '—';
-      var stuck = (!online && fa === '1');
-      row('Kênh tiêm ' + tgt, 'force_active=' + faTxt, stuck);
-      if (stuck){
-        rows.push('<div style="font-size:11.5px;color:#d97706;margin-top:6px;line-height:1.5">' +
-          '⚠ Không cắm sạc nhưng force_active vẫn bằng 1, có thể còn tồn dư từ phiên sạc trước.</div>');
-      }
-    }
-
-    var logBytes = parseInt(D.log_bytes, 10);
-    row('Cỡ tệp nhật ký', (isNaN(logBytes) || logBytes < 0) ? '—'
-        : ((logBytes / 1024).toFixed(0) + ' KB'));
-    row('Phiên bản', D.version || '—');
-
-    var html = '';
-    html += '<div style="border:1px solid ' + color + '33;border-radius:12px;' +
-      'padding:12px;background:' + color + '0d">';
-    html += '<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">' +
-      '<span style="font-size:15px;color:' + color + '">' + icon + '</span>' +
-      '<span style="font-size:14px;font-weight:700;color:' + color + '">' + title + '</span>' +
-      '</div>';
-    if (reason){
-      html += '<div style="font-size:12px;color:' + color + ';margin-bottom:8px;line-height:1.5">' +
-        reason + '</div>';
-    }
-    html += rows.join('');
-    if (verdict !== 'ok'){
-      html += '<div style="font-size:11.5px;color:var(--dim);margin-top:10px;' +
-        'line-height:1.6;padding-top:8px;border-top:1px dashed var(--card-3,rgba(127,127,127,.25))">' +
-        'Bạn có thể chụp ảnh bảng trên để kiểm tra nhanh.<br>' +
-        'Cần nhật ký chi tiết hơn hãy bấm "Xuất gói chẩn đoán".</div>';
-    }
-    html += '</div>';
-
-    out.innerHTML = html;
-    toast(icon + ' ' + title, verdict === 'ok' ? 'ok' : (verdict === 'fail' ? 'hot' : 'warn'));
     HEALTH_LAST = D;
+    renderHealthReport(D, false);
   }
 
   tryAt(0);
@@ -4332,9 +4699,8 @@ function doLogDump(){
   if (!btn) return;
 
   btn.disabled = true;
-  btn.textContent = 'Đang thu thập & nén…';
-  if (out) out.textContent = 'Đang thu thập gói chẩn đoán (~5–15 giây)…\n' +
-    'Gồm: Trạng thái module / Thông số sạc / Bảng DT / PMIC Voter / sysfs / dmesg / Thuộc tính / Tiến trình';
+  btn.textContent = tr('btnLogDumping');
+  if (out) out.textContent = tr('logDumpRunning');
 
   var DUMP_CANDIDATES = [
     '/data/adb/modules/iqoo_z9_cn_charge_boost/logdump.sh',
@@ -4345,10 +4711,9 @@ function doLogDump(){
   function tryAt(i){
     if (i >= DUMP_CANDIDATES.length){
       btn.disabled = false;
-      btn.textContent = 'Xuất gói chẩn đoán';
-      if (out) out.textContent = 'Thất bại: không tìm thấy logdump.sh\n' +
-        'Vị trí dự kiến:\n  ' + DUMP_CANDIDATES.join('\n  ');
-      toast('Không tìm thấy logdump.sh', 'hot');
+      btn.textContent = tr('btnLogDump');
+      if (out) out.textContent = tr('logDumpNoScript', { paths: DUMP_CANDIDATES.join('\n  ') });
+      toast(tr('logDumpNoScriptToast'), 'hot');
       return;
     }
     var path = DUMP_CANDIDATES[i];
@@ -4370,7 +4735,7 @@ function doLogDump(){
     //   在充电负载下最慢实测十几秒，留足余量避免误判超时。
     exec("sh " + path, 120000).then(function(r){
       btn.disabled = false;
-      btn.textContent = 'Xuất gói chẩn đoán';
+      btn.textContent = tr('btnLogDump');
 
       var stdout = (r.stdout || '');
       var stderr = (r.stderr || '');
@@ -4384,35 +4749,35 @@ function doLogDump(){
           out.innerHTML = '';
           var d1 = document.createElement('div');
           d1.style.color = 'var(--ok,#16a34a)';
-          d1.textContent = '✔ Đã tạo xong (chỉ đọc, không sửa cài đặt)';
+          d1.textContent = tr('logDumpDoneTitle');
           out.appendChild(d1);
 
           var d2 = document.createElement('div');
           d2.style.marginTop = '6px';
-          d2.textContent = 'Tệp: ' + dumpPath;
+          d2.textContent = tr('logDumpFile', { path: dumpPath });
           out.appendChild(d2);
 
           var d3 = document.createElement('div');
           d3.style.marginTop = '6px';
           d3.style.color = 'var(--dim)';
-          d3.textContent = 'Mở trình quản lý tệp vào /sdcard/Download để xem hoặc gửi đi.';
+          d3.textContent = tr('logDumpOpenHint');
           out.appendChild(d3);
         }
-        toast('Đã xuất gói chẩn đoán', 'ok');
+        toast(tr('toastLogDumpOk'), 'ok');
       } else {
         var msg = (stderr || stdout || '').trim();
         // 只截末尾，避免把整份快照塞进 toast
         if (msg.length > 600) msg = '…' + msg.slice(-600);
         if (out){
-          out.textContent = 'Thất bại (mã ' + r.code + ')\n' + msg;
+          out.textContent = tr('logDumpFailCode', { code: r.code, msg: msg });
         }
-        toast('Xuất thất bại, xem chi tiết bên dưới', 'hot');
+        toast(tr('toastLogDumpFail'), 'hot');
       }
     }, function(){
       btn.disabled = false;
-      btn.textContent = 'Xuất gói chẩn đoán';
-      if (out) out.textContent = 'Thất bại: lỗi giao tiếp module (hết giờ hoặc bị từ chối)';
-      toast('Xuất thất bại: lỗi giao tiếp', 'hot');
+      btn.textContent = tr('btnLogDump');
+      if (out) out.textContent = tr('logDumpCommFail');
+      toast(tr('toastLogDumpCommFail'), 'hot');
     });
   }
 
@@ -4534,35 +4899,21 @@ function fetchData(onStale){
 
         // ① 回调超时：15 秒没等到结果
         if (/timeout/i.test(_err) || /timeout/i.test(_out)){
-          throw new Error(
-            'Hết thời gian đọc dữ liệu (>15 giây)\n\n' +
-            'Nguyên nhân thường gặp:\n' +
-            '· Hệ thống vừa khởi động, nền đang bận → chờ 1 phút rồi tải lại\n' +
-            '· Lần đầu tạo bộ đệm Device Tree → chờ ~5–10 giây\n\n' +
-            'Nếu lặp lại, chạy lệnh sau để kiểm tra:\n' +
-            'time sh ' + BIN + ' getjson');
+          throw new Error(tr('errReadTimeout', { bin: BIN }));
         }
 
         // ② 有 stderr：脚本本身报错了
         if (_err){
-          throw new Error('Kịch bản module báo lỗi: ' + _err +
-            '\n\nCó thể tệp module bị lỗi quyền thực thi.\n' +
-            'Gợi ý: cài lại tệp ZIP module và khởi động lại máy.');
+          throw new Error(tr('errScriptErr', { err: _err }));
         }
 
         // ③ 完全没输出：最可能是模块没装 / 路径不对
         if (!_out){
-          throw new Error(
-            'Module không trả về dữ liệu\n\n' +
-            'Nguyên nhân thường gặp:\n' +
-            '· Module chưa được bật hoặc mới cài chưa khởi động lại (Soft Reboot)\n\n' +
-            'Gợi ý: kiểm tra module đang bật → khởi động lại → mở lại WebUI.');
+          throw new Error(tr('errNoData'));
         }
 
         // ④ 有输出但不是合法 JSON
-        throw new Error('Không phân tích được JSON trả về (độ dài ' + _out.length + ' byte)\n\n' +
-          '80 ký tự đầu: ' + _out.slice(0, 80) +
-          '\n\nKiểm tra phiên bản WebUI và script module.');
+        throw new Error(tr('errBadJson', { len: _out.length, head: _out.slice(0, 80) }));
       }
       j2._src = 'live';          // 数据来源标记（现场直读）
       return j2;
@@ -4577,12 +4928,11 @@ function renderPause(d){
   var paused = !!(d && d.paused);
   var html;
   if (paused){
-    html = '<b style="color:var(--warn,#d97706)">Hiện tại: Đang tạm dừng tăng tốc</b><br>' +
-      'Đã gỡ can thiệp, hệ thống đang tự quản lý sạc.';
+    html = tr('pauseStatPausedHtml');
   } else {
-    html = '<b style="color:var(--ok,#30a46c)">Hiện tại: Tăng tốc sạc đang hoạt động</b>';
+    html = tr('pauseStatActiveHtml');
     if (d && d.running === false){
-      html += '<br>(Daemon hiện chưa chạy, bấm "Tiếp tục tăng tốc" để khởi động lại)';
+      html += '<br>' + escapeHtml(tr('pauseStatNotRunning'));
     }
   }
   if (el.innerHTML !== html) el.innerHTML = html;
@@ -4590,47 +4940,44 @@ function renderPause(d){
 
 // ---- 临时解除加速 / 恢复加速（照 120w 模块的 paused 机制）----
 function doPause(){
-  askConfirm('Tạm dừng tăng tốc sạc?\n\n' +
-    '· Gỡ toàn bộ can thiệp nhưng giữ nguyên cấu hình\n' +
-    '· Bấm "Tiếp tục tăng tốc" bất cứ lúc nào để dùng lại\n\n' +
-    'Phù hợp khi cắm sạc chậm / sạc trên xe.',
+  askConfirm(tr('confirmPauseMsg'),
     function(){
       var btn = $('btnPause');
-      btn.disabled = true; btn.textContent = 'Đang tạm dừng…';
+      btn.disabled = true; btn.textContent = tr('btnPausing');
       // ★ v3534：pause 实测最快 80ms（守护已停）到 1.4 秒（需拉起守护）；
       //   resume 实测 1.4 秒（冷缓存 + 拉起守护）。默认 6 秒虽够用，
       //   但这两个动作同样会 spawn_daemon，机器繁忙时可能超 6 秒。
       //   统一放到 20 秒，与 profile write 同档。
       exec("sh " + BIN + " pause", 20000).then(function(r){
-        btn.disabled = false; btn.textContent = 'Tạm dừng tăng tốc';
+        btn.disabled = false; btn.textContent = tr('btnPause');
         if (r.code === 0){
-          toast('Đã tạm dừng tăng tốc sạc', 'ok');
+          toast(tr('toastPaused'), 'ok');
           afterSave();
         } else {
-          toast('Tạm dừng thất bại: ' + ((r.stderr || r.stdout || '').trim() || ('mã ' + r.code)), 'hot');
+          toast(tr('toastPauseFail', { err: ((r.stderr || r.stdout || '').trim() || tr('errCode', { code: r.code })) }), 'hot');
         }
       }, function(){
-        btn.disabled = false; btn.textContent = 'Tạm dừng tăng tốc';
-        toast('Tạm dừng thất bại: lỗi giao tiếp module', 'hot');
+        btn.disabled = false; btn.textContent = tr('btnPause');
+        toast(tr('toastPauseCommFail'), 'hot');
       });
-    }, { ok: 'Tạm dừng', cancel: 'Hủy' });
+    }, { ok: tr('confirmPauseOk'), cancel: tr('btnCancel') });
 }
 
 function doResume(){
   var btn = $('btnResume');
-  btn.disabled = true; btn.textContent = 'Đang khôi phục…';
+  btn.disabled = true; btn.textContent = tr('btnResuming');
   // ★ v3534：resume 实测 1.4 秒（冷缓存 + 需拉起守护），同 pause 放到 20 秒。
   exec("sh " + BIN + " resume", 20000).then(function(r){
-    btn.disabled = false; btn.textContent = 'Tiếp tục tăng tốc';
+    btn.disabled = false; btn.textContent = tr('btnResume');
     if (r.code === 0){
-      toast('Đã tiếp tục tăng tốc sạc', 'ok');
+      toast(tr('toastResumed'), 'ok');
       afterSave();
     } else {
-      toast('Tiếp tục thất bại: ' + ((r.stderr || r.stdout || '').trim() || ('mã ' + r.code)), 'hot');
+      toast(tr('toastResumeFail', { err: ((r.stderr || r.stdout || '').trim() || tr('errCode', { code: r.code })) }), 'hot');
     }
   }, function(){
-    btn.disabled = false; btn.textContent = 'Tiếp tục tăng tốc';
-    toast('Khôi phục thất bại: lỗi giao tiếp module', 'hot');
+    btn.disabled = false; btn.textContent = tr('btnResume');
+    toast(tr('toastResumeCommFail'), 'hot');
   });
 }
 
@@ -4742,21 +5089,18 @@ function renderSegHint(d){
 
   var finalVal = Math.min(segVal, effGate);
 
-  var who = (segVal <= effGate) ? 'dòng bậc này' : 'tổng dòng × giảm nhiệt';
+  var who = (segVal <= effGate) ? tr('segWhoSeg') : tr('segWhoGate');
 
   var html = '';
   if (seg){
-    html += 'Pin hiện tại <b>' + soc + '%</b> thuộc bậc <b>' + escapeHtml(segLabel(b, seg)) +
-      '</b>, dòng yêu cầu <b>' + segVal + ' mA</b>.<br>';
+    html += tr('segHintCurHtml', { soc: soc, seg: escapeHtml(segLabel(b, seg)), val: segVal });
   } else if (!isNaN(soc)){
-    html += 'Pin hiện tại <b>' + soc + '%</b> nằm ngoài vùng hiệu lực (module đang nhường hệ thống).<br>';
+    html += tr('segHintOutHtml', { soc: soc });
   }
-  html += 'Dòng tiêm ước tính ≈ <b>' + finalVal + ' mA</b>' +
-    ' (giới hạn theo ' + who + ')';
+  html += tr('segHintEstHtml', { val: finalVal, who: escapeHtml(who) });
 
   if (d.thermState > 0 && d.thermState !== null && d.thermState !== undefined){
-    html += '<br><span style="color:var(--warn,#d97706)">Đang kích hoạt giảm nhiệt, ' +
-      'tổng dòng hạ xuống ' + effGate + ' mA</span>';
+    html += tr('segThermActiveHtml', { val: effGate });
   }
 
   if (el.innerHTML !== html) el.innerHTML = html;
@@ -4789,7 +5133,7 @@ function applyData(d){
       running: false,
       paused: false,
       intervening: false,
-      whyInactive: 'Chế độ Mặc định: module đã dừng can thiệp và trả quyền về hệ thống.'
+      whyInactive: tr('whyDefaultMode')
     });
   }
 
@@ -4818,14 +5162,16 @@ function tick(){
   STATE.polling = true;
 
   var t0 = Date.now();
+  var myGen = STATE.gen || 0;
 
   fetchData(function(stale){
     // 缓存过期：先把旧值点亮。只在还没有真数据时用 —— 不能让旧值
     //   盖掉已在显示的新值（那会表现为"数字突然跳回去"）。
-    if (!STATE.data){
+    if (!STATE.data && myGen === (STATE.gen || 0)){
       try{ applyData(stale); }catch(e){}
     }
   }).then(function(d){
+    if (myGen !== (STATE.gen || 0)) return;
     STATE.fails = 0;
     showErr('');
     applyData(d);
@@ -4838,9 +5184,9 @@ function tick(){
       //   只保留一个可复制的命令，方便反馈问题时贴出来。
       var msg = (e && e.message) ? e.message : String(e);
       if (/getjson/.test(msg) === false){
-        msg += '\n\nKiểm tra nhanh bằng lệnh:\nsh ' + BIN + ' getjson';
+        msg += tr('errQuickCheck', { bin: BIN });
       }
-      showErr('Đọc dữ liệu thất bại:\n' + msg);
+      showErr(tr('errReadPrefix', { msg: msg }));
     }
     var dot = $('dotSvc');
     if (dot) dot.className = 'dot2 off';
@@ -4890,23 +5236,16 @@ function switchProfile(a){
   //   毫无反应，连 toast 都不弹。这是"点击原厂无效果"的根因。
   //   现改为自绘确认框（askConfirm），不依赖 WebView 的原生弹窗能力。
   if (a === 3){
-    //   旧文案说"按设备树原厂档位表写回本机对应的分段电流"，
-    //   但 DT 表里的是【申请额度上限】（该 SOC 区间允许申请的最大值），
-    //   不是"原厂实际会申请的电流"。写额度 = 把申请顶格，
-    //   这不是"交还系统"，反而比原厂更激进。
-    //   真正的原厂 = 模块干预【之前】驱动自己设的那个值。
-    askConfirm('Chuyển sang "Mặc định" sẽ dừng tăng tốc và trả toàn bộ quyền sạc về hệ thống.\n\n' +
-      'Module sẽ gỡ force_active của DCHG_FCC, đặt fchg_fcc_ma về 0 (trạng thái gốc V2361A) và dừng daemon.\n\n' +
-      'Xác nhận chuyển?',
+    askConfirm(tr('confirmSwitchDefaultMsg'),
       function(){ doSwitchProfile(3); },
-      { ok: 'Chuyển', cancel: 'Hủy', danger: true });
+      { ok: tr('btnSwitch'), cancel: tr('btnCancel'), danger: true });
     return;
   }
   doSwitchProfile(a);
 }
 
 function doSwitchProfile(a){
-  var NAMES = {1:'Chế độ Mạnh', 2:'Chế độ Dịu', 3:'Chế độ Mặc định'};
+  var NAMES = {1:tr('modeFastFull'), 2:tr('modeMildFull'), 3:tr('modeDefaultFull')};
 
   // ★ v3533：一进来就先解除钉住。
   //   用户的每一次点击都是新的意图，旧的 pinActive 必须作废，
@@ -4921,7 +5260,7 @@ function doSwitchProfile(a){
   //   用户会以为"又没生效"并反复点击（容易点出多档位并发写入）。
   //   所以先把选中态画上，再用真实数据校正。
   setActiveTab(a);
-  toast('Đang chuyển chế độ…');
+  toast(tr('toastSwitching'));
 
   // ★ v3533：切档超时从默认 6 秒放大到 20 秒。
   //   【为什么】exec() 默认 TO=6000，而切原厂档(3)这条路径要做：
@@ -4932,7 +5271,7 @@ function doSwitchProfile(a){
   //   「恢复失败：与模块通信异常」或按钮永远停在「恢复中…」，即"卡死"。
   exec("sh " + BIN + " profile write " + a, 20000).then(function(r){
     var out = (r.stdout || '').trim();
-    // 成功判定：脚本约定输出含 "已切换"。同时兼容退出码 0。
+    // 成功判定：脚本约定输出含 "Đã chuyển"（vfcs_boost 侧固定输出）。同时兼容退出码 0。
     var okFlag = (r.code === 0) && (out.indexOf('Đã chuyển') >= 0);
 
     // 超时也按成功处理：脚本侧可能已经写完了 profile，只是回调没等到。
@@ -4941,12 +5280,12 @@ function doSwitchProfile(a){
     var timedOut = (r.code !== 0) && /timeout/i.test(out + ' ' + (r.stderr || ''));
 
     if (okFlag || timedOut){
-      toast(timedOut ? ('Đã chuyển sang ' + NAMES[a] + ' (phản hồi chậm)')
-                     : ('Đã chuyển sang ' + NAMES[a]), 'ok');
+      toast(timedOut ? tr('toastSwitchedSlow', { name: NAMES[a] })
+                     : tr('toastSwitched', { name: NAMES[a] }), 'ok');
     } else {
       // 失败：把乐观选中态撤回
       if (STATE.data) setActiveTab(STATE.data.active);
-      toast('Chuyển thất bại: ' + (r.stderr || out || ('mã ' + r.code)), 'err');
+      toast(tr('toastSwitchErr', { err: (r.stderr || out || tr('errCode', { code: r.code })) }), 'err');
       return;
     }
 
@@ -4969,9 +5308,10 @@ function doSwitchProfile(a){
         STATE.data.running = false;
         STATE.data.paused = false;
         STATE.data.intervening = false;
-        STATE.data.whyInactive = 'Chế độ Mặc định: module đã dừng can thiệp và trả quyền về hệ thống.';
+        STATE.data.whyInactive = tr('whyDefaultMode');
       }
       // 立刻抢一次真值（后端刚写完，此时读到的应该已经是 3）
+      STATE.gen = (STATE.gen || 0) + 1;
       STATE.forceLive = true;
       STATE.lastCal = null;
       tick();
@@ -4984,6 +5324,7 @@ function doSwitchProfile(a){
     //   若这里走缓存，renderTabs 会拿旧 active 把上面刚画的选中态**刷回去**，
     //   看起来就是"切了档又弹回旧档 / 要切几次页面才对"——
     //   这正是"档位切换刷新不及时"的根因。
+    STATE.gen = (STATE.gen || 0) + 1;
     STATE.forceLive = true;
     STATE.lastCal = null;
     tick();
@@ -4993,7 +5334,7 @@ function doSwitchProfile(a){
     setTimeout(function(){ STATE.lastCal = null; tick(); }, 2500);
   }).catch(function(e){
     if (STATE.data) setActiveTab(STATE.data.active);
-    toast('Đổi thất bại: ' + (e && e.message ? e.message : e), 'err');
+    toast(tr('toastSwitchFail', { err: (e && e.message ? e.message : e) }), 'err');
   });
 }
 
@@ -5013,8 +5354,9 @@ function doSaveCal(keys){
   for (var n = 0; n < keys.length; n++){
     jobs.push([keys[n], STATE.dirty[keys[n]], keys[n]]);
   }
-  runJobs(jobs, $('btnSave'), 'Lưu thay đổi', function(){
-    toast('Đã lưu ' + keys.length + ' thay đổi', 'ok');
+  runJobs(jobs, $('btnSave'), tr('btnSaveSeg'), function(ok){
+    if (!ok) return;
+    toast(tr('toastCalSaved', { n: keys.length }), 'ok');
     STATE.dirty = null;
     STATE.editing = false;
     STATE.lastCal = null;
@@ -5098,6 +5440,7 @@ function initMiui(){
       try { h = head.offsetHeight || 72; } catch(e){}
       document.documentElement.style.setProperty('--headh', h + 'px');
     };
+    _syncHeadFn = syncHead;
     syncHead();
     window.addEventListener('resize', syncHead, false);
     setTimeout(syncHead, 120);   // 首次渲染后补一次（字形/安全区可能后到）
@@ -5239,12 +5582,9 @@ function bind(){
       $('btnVotSave').disabled = false;
       // 开启 voter 是有风险的动作，必须二次确认
       if (val === 1){
-        askConfirm('Bật điều khiển trực tiếp (PMIC Voter)?\n\n' +
-          'Module sẽ ghi trực tiếp vào kênh DCHG_FCC của PMIC (chuẩn cho máy Snapdragon như iQOO Z9 CN).\n\n' +
-          '· Nên theo dõi nhiệt độ máy khi sạc công suất cao (đỉnh 65–75W)\n\n' +
-          'Xác nhận bật?',
+        askConfirm(tr('confirmVoterMsg'),
           function(){ doSaveVoter(); },
-          { ok: 'Bật', cancel: 'Hủy', danger: true });
+          { ok: tr('btnEnable'), cancel: tr('btnCancel'), danger: true });
       }
     });
   }
@@ -5270,9 +5610,8 @@ function bind(){
       // 关闭温控是"降低保护"的动作：先确认，确认后才改界面，
       //   避免"取消后药丸已切到关闭、与真实状态不符"。
       if (val === 0){
-        askConfirm('Tắt kiểm soát nhiệt độ?\n\nCác ngưỡng tự hạ dòng theo nhiệt của module sẽ tắt; ' +
-          'khi quá nóng hệ thống chỉ còn ngưỡng cắt cứng 80°C của kernel.\n\nXác nhận tắt?',
-          apply, { ok: 'Xác nhận tắt', cancel: 'Hủy', danger: true });
+        askConfirm(tr('confirmThermOffMsg'),
+          apply, { ok: tr('btnConfirmOff'), cancel: tr('btnCancel'), danger: true });
       } else {
         apply();
       }
@@ -5316,17 +5655,19 @@ function bind(){
   $('btnHealth').addEventListener('click', doHealth);
   $('btnPause').addEventListener('click', doPause);
   $('btnResume').addEventListener('click', doResume);
+  if ($('btnLang')) $('btnLang').addEventListener('click', openLangModal);
 }
 
 function boot(){
   BRIDGE = detectBridge();
+  applyStaticI18n();
   if (BRIDGE !== 'ksu'){
-    showErr('Trang này không được mở từ SukiSU / KernelSU Manager nên chỉ xem trước được, không đọc/ghi cấu hình.\n' +
-            'Hãy mở WebUI trực tiếp từ mục Module trong SukiSU / KernelSU.');
+    showErr(tr('errNotKsu'));
   }
   bind();
   initMiui();                // ★ v3.2.9：底部导航 + 大标题收缩
   buildPlaceholderTable();   // 先铺占位，避免空白
+  detectDeviceLocale();
   // ★ 首屏零等待：本地若有上次的快照就立刻画出来（同步读、0 延迟），
   //   用户一打开就看到内容；紧接着的 tick() 会用真实数据覆盖它。
   paintBootSnap();
